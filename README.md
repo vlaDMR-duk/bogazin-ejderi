@@ -2,6 +2,8 @@
 
 Tarayıcıda çalışan 3B bir ejderha uçuş oyunu. Galata Kulesi'nin tepesinden havalanıyor, İstanbul Boğazı'nın üstünde kanat çırparak uçuyor ve ateş nefesinle 36 kâğıt feneri yakıyorsun. Gün batımından geceye geçerken şehir de seninle birlikte ışıklanıyor.
 
+İstersen ejderi ahırda bırakıp **Noel Baba** olursun: iki geyikli kızakla karlı İstanbul'un üstünden geçer, 12 hediyeyi paraşütle yerlerine bırakırsın.
+
 Tek bir HTML dosyası, hiçbir dış dosya yok; three.js ve yazı tipleri de içine gömülü. Gökyüzü, bulutlar, su, şehir, ejderha ve sesler kodla üretiliyor.
 
 ## Nasıl oynanır
@@ -19,6 +21,7 @@ Tek bir HTML dosyası, hiçbir dış dosya yok; three.js ve yazı tipleri de iç
 | Sol tık / F | Ateş püskür |
 | Sağ tık / E | Kanatları aç, frenle |
 | C · T · M | Kamera · zaman · müzik |
+| K · G | Kar aç/kapa · kartpostal çek |
 | Esc | Duraklat |
 
 ### Telefon ve tablet
@@ -35,6 +38,19 @@ Dokunmatik ekranda kontroller kendiliğinden gelir. Telefonu yan çevirmen öner
 
 Hız düşünce ejderha kendisi kanat çırpar, böylece tek başparmakla ateş ederken de uçabilirsin. Telefonda kalite "Orta" başlar.
 
+## Noel Baba kipi
+
+Başlangıç ekranında ya da mola menüsünde seçilir. Kontroller aynıdır; Kanat yerine **Koştur**, Ateş yerine **Hediye** gelir.
+
+- Üç bölüm, 12 teslimat: dört mahalle, hareket hâlindeki iki vapur ve gece ekspresi
+- Işık sütununa yaklaş. Parlak halka hediyenin düşeceği yeri gösterir, yeşile dönünce bırak
+- Merkeze ne kadar yakınsa o kadar yıldız: en çok 36
+- Her teslimatta bir yılbaşı ağacı yanar, mahalleli çevresine toplanır
+- Son hediyeden sonra gökyüzünden ayrılma
+- Arkada beş telifsiz yılbaşı ezgisi çalar: Jingle Bells, Deck the Halls, O Tannenbaum, neyle Silent Night ve yeni yılda Auld Lang Syne
+
+Kar iki kipte de açılabilir. Karda Boğaz'a buzlar iner, vapurlar ve Galata Kulesi ışıklarla süslenir, ejderin ateşi değdiği yerdeki karı eritir. Şehirde beş dev kardan adam saklı; hepsini bulmanın bir ödülü var.
+
 ## Neler var
 
 - Rayleigh/Mie saçılımlı gerçek zamanlı gökyüzü ve hacimsel bulutlar
@@ -44,6 +60,7 @@ Hız düşünce ejderha kendisi kanat çırpar, böylece tek başparmakla ateş 
 - Levent gökdelenleri arasında altın halkalar, köprü altından geçişte ağır çekim
 - Tamamen sentezlenmiş sesler ve Hicaz makamında ney ezgisi
 - Bütün fenerler yanınca havai fişekli final
+- O anki manzarayı pullu, damgalı karta çeviren kartpostal
 
 Ekran kartın zorlanırsa başlangıç ekranındaki kalite seçicisini düşür.
 
