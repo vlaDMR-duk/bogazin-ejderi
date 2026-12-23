@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#05080c">
 <title>Boğazın Ejderi</title>
-<meta name="claude:search" content="Tarayıcıda çalışan 3B ejderha uçuş oyunu: İstanbul Boğazı, köprüler, camiler, Galata Kulesi ve Kız Kulesi üzerinde kanat çırparak uçup ateşle kâğıt fenerleri yakarsın. Gerçek zamanlı gökyüzü, hacimsel bulutlar, yansımalı su, gün batımından geceye geçen ışık ve gece yanan şehir ışıkları. Uçuş simülasyonu, ejderha oyunu, three.js.">
+<meta name="claude:search" content="Tarayıcıda çalışan 3B ejderha uçuş oyunu: İstanbul Boğazı, köprüler, camiler, Galata Kulesi ve Kız Kulesi üzerinde kanat çırparak uçup ateşle kâğıt fenerleri yakarsın. Gerçek zamanlı gökyüzü, hacimsel bulutlar, yansımalı su, gün batımından geceye geçen ışık ve gece yanan şehir ışıkları. Noel Baba kipinde iki geyikli kızakla karlı şehre hediye dağıtırsın. Uçuş simülasyonu, ejderha oyunu, yılbaşı oyunu, three.js.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -37,6 +37,20 @@ select{padding-right:10px}
 button:focus-visible,select:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
 #go{background:linear-gradient(180deg,#f1c573,#c78a35);color:#1c1105;border:0;padding:12px 30px;font-size:17px;box-shadow:0 8px 30px rgba(230,150,50,.35)}
 #go:hover{filter:brightness(1.08)}
+@media(min-width:760px) and (max-height:800px){html:not(.touch) #start .panel{width:min(560px,60vw)}html:not(.touch) .keys:not(.tkeys){grid-template-columns:auto 1fr auto 1fr}}
+@media(max-height:700px){html:not(.touch) [data-t=tip]{display:none}html:not(.touch) #start .panel{gap:11px;padding-top:18px;padding-bottom:18px}html:not(.touch) #start h1{font-size:52px}html:not(.touch) .modes button{padding:8px 14px}}
+@media(orientation:portrait) and (max-height:760px){.touch #start [data-t=tip]{display:none}}
+@media(orientation:portrait) and (max-height:640px){.touch #start [data-t=tip],.touch #start .tkeys{display:none}.touch .modes button{padding:8px 12px}.touch .modes{gap:6px}}
+#card{position:fixed;inset:0;z-index:30;display:none;place-items:center;background:rgba(3,8,14,.82);overflow:auto}
+#card .in{padding:16px;text-align:center;max-width:min(940px,94vw)}
+#card img{display:block;margin:0 auto 14px;max-width:100%;max-height:calc(100vh - 150px);border-radius:4px;box-shadow:0 18px 60px rgba(0,0,0,.6)}
+#card .row{justify-content:center}
+#card a{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--gold);color:#1c1105;font-weight:600;text-decoration:none}
+#place,#lc,#clock,.bl,.bar span,#help,#fps{text-shadow:0 1px 3px rgba(0,0,0,.8),0 2px 18px rgba(0,0,0,.6)!important}
+.modes button{padding:8px 18px}
+.modes button[aria-pressed=true]{background:rgba(226,178,92,.28);border-color:var(--gold2);color:var(--gold2)}
+.modes label{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;padding:0 6px}
+.modes input{width:20px;height:20px;accent-color:#e2b25c}
 .note{font-size:13px;opacity:.6;margin:0}
 #hud{position:fixed;inset:0;pointer-events:none;z-index:10;opacity:0;transition:opacity 1s}
 #hud.on{opacity:1}
@@ -55,7 +69,7 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--gold2);outline
 .bar i u{display:block;height:100%;width:100%;background:linear-gradient(90deg,#9fd6ff,#e9f6ff);transition:width .1s}
 #fuel u{background:linear-gradient(90deg,#ff5a1f,#ffd36b)}
 #hint{position:absolute;left:50%;bottom:78px;transform:translateX(-50%);font-size:15px;padding:8px 16px;border-radius:999px;background:var(--glass);border:1px solid var(--line);transition:opacity .6s;white-space:nowrap}
-#place{position:absolute;top:13%;left:0;right:0;text-align:center;font:500 clamp(30px,4.4vw,52px)/1.1 "Cormorant Garamond",serif;color:#fff3dc;text-shadow:0 2px 24px rgba(0,0,0,.65);opacity:0;transition:opacity 1.4s}
+#place{position:absolute;top:max(19%,112px);left:0;right:0;text-align:center;font:500 clamp(30px,4.4vw,52px)/1.1 "Cormorant Garamond",serif;color:#fff3dc;text-shadow:0 2px 24px rgba(0,0,0,.65);opacity:0;transition:opacity 1.4s}
 #place small{display:block;font:500 14px Manrope,sans-serif;opacity:.8;margin-top:6px}
 #toast{position:absolute;top:18px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center}
 #toast div{padding:7px 16px;border-radius:999px;background:var(--glass);border:1px solid var(--line);font-size:14px;animation:tin 4s forwards}
@@ -130,7 +144,7 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--gold2);outline
 .touch #start .story{font-size:13px;line-height:1.4;max-width:60ch}
 .touch .tkeys{grid-template-columns:auto 1fr auto 1fr;font-size:12.5px;gap:3px 10px;margin:0}
 }
-@media(orientation:landscape) and (max-height:350px){.touch #start .story+.story{display:none}}
+@media(orientation:landscape) and (max-height:395px){.touch #start .sub{display:none}.touch #start .panel{gap:7px}.touch #start .story+.story{display:none}}
 @media(prefers-reduced-motion:reduce){#toast div{animation:none}}
 </style>
 </head>
@@ -140,22 +154,28 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--gold2);outline
 <div id="start" style="opacity:0">
  <div class="panel">
   <h1>Boğazın <br>Ejderi</h1>
-  <p class="sub">Galata'nın tepesinde, gün batarken uyandın.</p>
-  <p class="story">Boğaz'ın üstünde 36 kâğıt fener sönük süzülüyor. Kanatlarınla havalan, nefesinle hepsini yak; gece çökerken şehir de seninle birlikte ışıklansın.</p>
-  <p class="story" style="opacity:.75;font-size:14px">İpucu: köprülerin altından geçmeyi dene. Levent'teki gökdelenlerin arasında altın halkalar seni bekliyor.</p>
+  <p class="sub" data-t="sub">Galata'nın tepesinde, gün batarken uyandın.</p>
+  <p class="story" data-t="story">Boğaz'ın üstünde 36 kâğıt fener sönük süzülüyor. Kanatlarınla havalan, nefesinle hepsini yak; gece çökerken şehir de seninle birlikte ışıklansın.</p>
+  <p class="story" data-t="tip" style="opacity:.75;font-size:14px">İpucu: köprülerin altından geçmeyi dene. Levent'teki gökdelenlerin arasında altın halkalar seni bekliyor.</p>
+  <div class="row modes" role="group" aria-label="Kiminle uçacaksın">
+   <button data-mode="ejder" aria-pressed="true">Ejder</button><button data-mode="noel" aria-pressed="false">Noel Baba</button>
+   <label><input type="checkbox" id="snow"> Kar yağsın</label>
+   <label class="mouseonly"><input type="checkbox" id="mus" checked> Müzik</label>
+  </div>
   <div class="keys">
    <b>Fare / A D</b><span>Yatış ve dönüş</span>
    <b>Fare / W S</b><span>Burun aşağı / yukarı</span>
-   <b>Boşluk</b><span>Kanat çırp (basılı tut)</span>
-   <b>Shift</b><span>Kanatları topla, dalışa geç</span>
-   <b>Sol tık / F</b><span>Ateş püskürt</span>
-   <b>Sağ tık / E</b><span>Kanatları aç, frenle</span>
+   <b>Boşluk</b><span data-t="flapT">Kanat çırp (basılı tut)</span>
+   <b>Shift</b><span data-t="dive">Kanatları topla, dalışa geç</span>
+   <b>Sol tık / F</b><span data-t="fireT">Ateş püskürt</span>
+   <b>Sağ tık / E</b><span data-t="brake">Kanatları aç, frenle</span>
    <b>C · T · M</b><span>Kamera · zaman · müzik</span>
+   <b>K · G</b><span>Kar · kartpostal</span>
   </div>
   <div class="keys tkeys">
    <b>Sol başparmak</b><span>Yön ve yükseliş</span>
-   <b>Kanat</b><span>Çırp (basılı tut)</span>
-   <b>Ateş</b><span>Fenerleri yak</span>
+   <b data-t="flap">Kanat</b><span data-t="flapS">Çırp (basılı tut)</span>
+   <b data-t="fire">Ateş</b><span data-t="fireS">Fenerleri yak</span>
    <b>Dalış</b><span>Hızla alçal</span>
    <b>Fren</b><span>Yavaşla</span>
   </div>
@@ -186,15 +206,15 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--gold2);outline
  <div class="bl"><div><b id="spd">0</b><span>km/s</span></div><div><b id="alt">0</b><span>metre</span></div></div>
  <div class="bc">
   <div class="bar" id="stam"><span>Kanat gücü</span><i><u></u></i></div>
-  <div class="bar" id="fuel"><span>Ateş</span><i><u></u></i></div>
+  <div class="bar" id="fuel"><span data-t="fire">Ateş</span><i><u></u></i></div>
  </div>
  <div id="hint"></div>
- <div id="help">C kamera · T zaman · M müzik · Esc duraklat</div>
+ <div id="help">C kamera · T zaman · M müzik · G kartpostal · Esc duraklat</div>
 </div>
 
 <div id="touch">
  <div id="joyzone"></div><div id="joy"><i></i></div>
- <button id="tbrake">Fren</button><button id="tdive">Dalış</button><button id="tfire">Ateş</button><button id="tflap">Kanat</button>
+ <button id="tbrake">Fren</button><button id="tdive">Dalış</button><button id="tfire" data-t="fire">Ateş</button><button id="tflap" data-t="flap">Kanat</button>
  <div class="tops">
   <button id="tcam" aria-label="Kamerayı değiştir"><svg viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg></button>
   <button id="ttime" aria-label="Zamanı değiştir"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg></button>
@@ -203,8 +223,9 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--gold2);outline
  </div>
 </div>
 
-<div id="pause"><div class="in"><h2>Mola</h2><p>Boğaz bekliyor. Devam etmek için tıkla.</p><div class="row" style="justify-content:center;margin-top:14px"><button id="resume">Devam et</button></div></div></div>
-<div id="finale"><div class="in"><h2>Boğaz'ın bütün fenerleri yandı</h2><p id="fintxt"></p><div class="row" style="justify-content:center;margin-top:14px"><button id="finok">Uçmaya devam</button></div></div></div>
+<div id="pause"><div class="in"><h2>Mola</h2><p>Boğaz bekliyor. Devam etmek için tıkla.</p><div class="row" style="justify-content:center;margin-top:14px"><button id="resume">Devam et</button><button id="swap">Noel Baba ile uç</button><button id="postcard">Kartpostal çek</button></div></div></div>
+<div id="card"><div class="in"><img id="cardimg" alt="Boğaz manzaralı kartpostal"><div class="row"><a id="cardsave" download="bogazdan-kart.jpg">Kaydet</a><button id="cardshare">Paylaş</button><button id="cardclose">Uçmaya dön</button></div><p class="note" id="cardnote"></p></div></div>
+<div id="finale"><div class="in"><h2>Boğaz'ın bütün fenerleri yandı</h2><p id="fintxt"></p><div class="row" style="justify-content:center;margin-top:14px"><button id="finok">Uçmaya devam</button><button id="fincard">Kartpostal çek</button></div></div></div>
 
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
@@ -277,10 +298,12 @@ const U = {
   uSkyZen: { value: new V3(.2, .3, .5) }, uSkyHor: { value: new V3(.5, .5, .5) },
   uNight: { value: 0 }, uCityGlow: { value: new V3(1.0, .52, .24) }, uDusk: { value: 0 },
   fgSun: null, fgCol: { value: new V3(.5, .5, .5) }, fgSunCol: { value: new V3(.8, .6, .4) },
+  uSnow: { value: 0 }, uSnowGlow: { value: new V3() }, uMelt: { value: [0, 1, 2, 3, 4].map(() => new THREE.Vector4()) }, uMeltOn: { value: 0 },
   fgDen: { value: 1.1e-4 }, fgFall: { value: 1 / 850 }
 };
 U.fgSun = U.uSunDir;
-const FOGU = { fgSun: U.fgSun, fgCol: U.fgCol, fgSunCol: U.fgSunCol, fgDen: U.fgDen, fgFall: U.fgFall };
+const FOGU = { fgSun: U.fgSun, fgCol: U.fgCol, fgSunCol: U.fgSunCol, fgDen: U.fgDen, fgFall: U.fgFall, uSnow: U.uSnow, uSnowGlow: U.uSnowGlow, uMelt: U.uMelt, uMeltOn: U.uMeltOn };
+const NOSNOW = new Set(['dragon', 'membrane', 'horn', 'teeth', 'lantern', 'gull', 'santa', 'santa2', 'santagold', 'floe', 'crowd']);
 
 const FOG_DECL = /*glsl*/`
 uniform vec3 fgSun; uniform vec3 fgCol; uniform vec3 fgSunCol; uniform float fgDen; uniform float fgFall;
@@ -311,7 +334,21 @@ THREE.ShaderChunk.fog_fragment = `#ifdef USE_FOG\n gl_FragColor.rgb = applyFog(g
 
 // Malzemeye sis uniformlarını + isteğe bağlı shader yamalarını ekler.
 function fogify(mat, key = 'base', extra = null) {
-  mat.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, FOGU); if (extra) extra(sh); };
+  mat.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, FOGU); if (extra) extra(sh);
+    // kar: yukarı bakan yüzeylerde birikir; yolları trafik açar
+    if (!NOSNOW.has(key)) sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
+      uniform float uSnow, uMeltOn; uniform vec3 uSnowGlow; uniform vec4 uMelt[5];
+      float snH(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
+      float snN(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(snH(i), snH(i + vec2(1, 0)), f.x), mix(snH(i + vec2(0, 1)), snH(i + vec2(1, 1)), f.x), f.y); }`)
+      .replace('#include <lights_physical_fragment>', `if (uSnow > 0.0) {
+        float sy = dot(normal, (viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz), sn = snN(vFogWP.xz * 0.07) * 0.6 + snN(vFogWP.xz * 0.45) * 0.4;
+        float sk = smoothstep(0.28, 0.68, sy + (sn - 0.5) * 0.4) * uSnow * smoothstep(0.6, 2.2, vFogWP.y);
+        ${key === 'terrain' ? 'sk *= 1.0 - max(street * 0.3, hwy * 0.85);' : ''}
+        if (uMeltOn > 0.5) for (int i = 0; i < 5; i++) if (uMelt[i].w > 0.0) sk *= smoothstep(uMelt[i].w * 0.55, uMelt[i].w + 0.01, length(vFogWP - uMelt[i].xyz) + sn * 2.5);
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.47, 0.515, 0.6) * (0.86 + 0.2 * sn), sk * 0.93);
+        totalEmissiveRadiance += uSnowGlow * sk * (0.8 + 0.3 * sn);
+        roughnessFactor = mix(roughnessFactor, 0.9, sk); metalnessFactor *= 1.0 - sk; }
+        #include <lights_physical_fragment>`); };
   mat.customProgramCacheKey = () => 'fx-' + key;
   return mat;
 }
@@ -499,7 +536,7 @@ ${ATMO_GLSL}
 ${GLSL_HASH}
 uniform sampler3D uNoise; uniform sampler2D uWeather;
 uniform mat3 uCamRot; uniform vec2 uTan; uniform vec3 uCamPos;
-uniform float uTime, uNight, uCover; uniform int uSteps; uniform vec2 uWind;
+uniform float uTime, uNight, uCover, uAurora; uniform int uSteps; uniform vec2 uWind;
 uniform vec3 uSunDir, uMoonDir, uLightDir, uLightCol, uSkyZen, uSkyHor, uCityGlow, uSunDisc;
 varying vec2 vNdc;
 const float CB = 1500.0, CT = 3100.0;
@@ -523,6 +560,17 @@ float cloudMap(vec3 p, bool hi){
     d = remap(d, (1.0 - e) * mix(0.32, 0.12, h), 1.0, 0.0, 1.0);
   }
   return clamp(d, 0.0, 1.0);
+}
+vec3 aurora(vec3 rd){
+  vec3 c = vec3(0.0); float k = smoothstep(0.03, 0.2, rd.y);
+  for (int i = 0; i < 3; i++){
+    float fi = float(i); vec2 p = rd.xz / (rd.y + 0.16) * (1.1 + fi * 0.35) + vec2(fi * 3.7, uTime * 0.012);
+    float w = vnoise2(p * 1.3 + vec2(uTime * 0.03, 0.0)) * 2.2 + vnoise2(p * 3.1) * 0.6;
+    float band = exp(-abs(sin(p.y * 1.5 + w + fi)) * 7.0);
+    float ray = 0.55 + 0.45 * vnoise2(vec2(p.x * 11.0 + w * 3.0, uTime * 0.5 + fi * 9.0));
+    c += mix(vec3(0.08, 0.95, 0.45), vec3(0.45, 0.2, 0.95), clamp(rd.y * 1.7 + fi * 0.12, 0.0, 1.0)) * band * ray;
+  }
+  return c * k * (1.0 - smoothstep(0.75, 1.0, rd.y)) * 0.2;
 }
 vec4 clouds(vec3 ro, vec3 rd, float jit){
   if (rd.y <= 0.012) return vec4(0.0, 0.0, 0.0, 1.0);
@@ -594,6 +642,7 @@ void main(){
   moon *= uNight;
   float jit = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));
   vec4 cl = clouds(uCamPos, rd, jit);
+  if (uAurora > 0.002 && rd.y > 0.03) col += aurora(rd) * uAurora * uNight;
   col = (col + disc + stars + moon) * cl.a + cl.rgb;
   if (rd.y < 0.0) col = mix(col, uSkyHor, smoothstep(0.0, -0.08, rd.y));
   gl_FragColor = vec4(col, 1.0);
@@ -604,7 +653,7 @@ function initSky() {
   skyMat = new THREE.ShaderMaterial({
     uniforms: {
       uNoise: { value: noise3D }, uWeather: { value: weatherTex }, uCamRot: { value: new THREE.Matrix3() }, uTan: { value: new THREE.Vector2(1, 1) },
-      uCamPos: { value: new V3() }, uTime: U.uTime, uNight: U.uNight, uCover: { value: 0.5 }, uSteps: { value: Q.steps }, uWind: { value: new THREE.Vector2() },
+      uCamPos: { value: new V3() }, uTime: U.uTime, uNight: U.uNight, uCover: { value: 0.5 }, uAurora: { value: 0 }, uSteps: { value: Q.steps }, uWind: { value: new THREE.Vector2() },
       uSunDir: U.uSunDir, uMoonDir: U.uMoonDir, uLightDir: U.uLightDir, uLightCol: U.uLightCol, uSkyZen: U.uSkyZen, uSkyHor: U.uSkyHor, uCityGlow: U.uCityGlow, uSunDisc: U.uSunDisc
     },
     vertexShader: `varying vec2 vNdc; void main(){ vNdc = position.xy; gl_Position = vec4(position.xy, 0.0, 1.0); }`,
@@ -713,7 +762,7 @@ function updateTimeOfDay(dt) {
     sunLight.castShadow = li > 0.05;
     hemi.color.setRGB(U.uSkyZen.value.x, U.uSkyZen.value.y, U.uSkyZen.value.z, THREE.LinearSRGBColorSpace);
     hemi.intensity = 0.15 * night;
-    U.fgDen.value = lerp(0.7e-4, 0.95e-4, U.uDusk.value) + night * 0.25e-4;
+    U.fgDen.value = (lerp(0.7e-4, 0.95e-4, U.uDusk.value) + night * 0.25e-4) * (1 + U.uSnow.value * 0.45);
   }
   envTimer += dt;
 }
@@ -2198,6 +2247,8 @@ addEventListener('keydown', e => {
   if (e.code === 'Space') { e.preventDefault(); onFlapPress(); }
   if (e.code === 'KeyC') cycleCamera();
   if (e.code === 'KeyT') nextTime();
+  if (e.code === 'KeyG' && !paused) takeCard();
+  if (e.code === 'KeyK') { setSnow(!SNOW.on); toast(SNOW.on ? 'Kar yağıyor' : 'Kar dindi'); }
   if (e.code === 'KeyM') AU.toggleMusic();
   if (e.code === 'KeyH') $('help').style.display = $('help').style.display === 'none' ? '' : 'none';
   if (e.code === 'KeyP') setPause(!paused);
@@ -2310,6 +2361,7 @@ function launch() {
   F.mode = 'flying'; F.auto = 2.4;
   F.vel.copy(F.fwd).multiplyScalar(15).add(new V3(0, 5, 0));
   F.pitch = 0.05; F.phase = 0.0;
+  if (NOEL.on) { hint(TOUCH.on ? 'Işık sütununa git, üstünden geçerken Hediye düğmesine bas' : 'Işık sütununa git, üstünden geçerken sol tıkla hediye bırak', 10); if (NOEL.chapter < 0) nextChapter(); else AU.hoho(); return; }
   hint(TOUCH.on ? 'Sol başparmağınla yön ver, Kanat ile yüksel' : 'Kanat çırpmak için Boşluk tuşuna bas, fareyle yön ver');
   AU.roar();
 }
@@ -2325,7 +2377,7 @@ function updateFlight(dt) {
   const kx = (KEYS.KeyD || KEYS.ArrowRight ? 1 : 0) - (KEYS.KeyA || KEYS.ArrowLeft ? 1 : 0);
   const ky = (KEYS.KeyS || KEYS.ArrowDown ? 1 : 0) - (KEYS.KeyW || KEYS.ArrowUp ? 1 : 0);
   const inX = clamp(kx + STICK.x, -1, 1), inY = clamp(ky + STICK.y, -1, 1);
-  const wantFire = (mouseL || KEYS.KeyF || TOUCH.fire) && playing && !paused;
+  const wantFire = !NOEL.on && (mouseL || KEYS.KeyF || TOUCH.fire) && playing && !paused;
   if (wantFire && F.fuel > 0.04) { F.fire = Math.min(1, F.fire + dt * 8); F.fuel = Math.max(0, F.fuel - dt * 0.2); }
   else { F.fire = Math.max(0, F.fire - dt * 6); F.fuel = Math.min(1, F.fuel + dt * (F.fire > 0 ? 0 : 0.11)); }
   if (F.mode === 'perched') {
@@ -2358,7 +2410,7 @@ function updateFlight(dt) {
   if (noPitch) F.pitch = damp(F.pitch, F.dive > 0.3 ? gamma * 0.8 : gamma * 0.3 + 0.04 + (flapping ? 0.05 : 0), 1.4, dt);
   if (speed < 11 && !flapping) F.pitch -= (11 - speed) * 0.025 * dt * (1 - F.flare);
   F.pitch = clamp(F.pitch, -1.45, 1.2);
-  F.yawRate = -9.81 * Math.tan(F.roll) / Math.max(speed, 16) * 0.95;
+  F.yawRate = -9.81 * Math.tan(F.roll) / Math.max(speed * (NOEL.on ? 0.72 : 1), 16) * 0.95;
   F.yaw += F.yawRate * dt;
   F.q.setFromEuler(_f.e.set(-F.pitch, F.yaw, F.roll, 'YXZ'));
   F.fwd.set(0, 0, 1).applyQuaternion(F.q); F.up.set(0, 1, 0).applyQuaternion(F.q);
@@ -2390,9 +2442,9 @@ function updateFlight(dt) {
   const liftMag = 9.81 * Math.max(Math.min((speed / vRef) ** 2, 1.08 / cosR), 0.62 * (1 - F.dive)) * wingLift;
   const ld = _f.l.copy(F.up).addScaledVector(vdir, -F.up.dot(vdir)); if (ld.lengthSq() > 1e-6) ld.normalize();
   acc.addScaledVector(ld, liftMag);
-  const kD = lerp(0.00105, 0.00052, F.dive) + F.flare * 0.0075 + F.amp * 0.00042;
-  acc.addScaledVector(vdir, -kD * speed * speed);
-  let thrust = Math.max(0, -dE) * F.amp * 2.9 * lerp(1.75, 1.0, Math.min(spdN, 1)) * (F.stamina > 0.02 ? 1 : 0.6) * (F.auto > 0 ? 1.35 : 1);
+  const kD = lerp(0.00105, 0.00052, F.dive) * (NOEL.on ? 0.5 : 1) + F.flare * 0.0075 + F.amp * 0.00042;
+  acc.addScaledVector(vdir, -kD * speed * speed - (NOEL.on ? Math.max(0, speed - 48) * 0.4 : 0));   // kızak: tempolu ama hedefi kaçırtmayacak hız
+  let thrust = Math.max(0, -dE) * F.amp * 2.9 * lerp(1.75, 1.0, Math.min(spdN, 1)) * (F.stamina > 0.02 ? 1 : 0.6) * (F.auto > 0 ? 1.35 : 1) * (NOEL.on ? 1.6 : 1);
   const tdir = _f.t.copy(F.fwd).multiplyScalar(lerp(0.3, 0.85, Math.min(spdN, 1))).addScaledVector(F.up, lerp(1.0, 0.5, Math.min(spdN, 1))).normalize();
   acc.addScaledVector(tdir, thrust);
   F.thrust = thrust;
@@ -2410,6 +2462,7 @@ function updateFlight(dt) {
 }
 function onDownstroke() {
   const s = F.amp * (F.stamina > 0.02 ? 1 : 0.35);
+  if (NOEL.on) { CAM.kick += 0.15 * s; AU.jingle(s); return; }
   CAM.kick += 0.55 * s;
   AU.flap(s, F.speed);
 }
@@ -2474,8 +2527,9 @@ function updateCamera(dt, D) {
     dLook = _k.l.copy(F.pos).add(new V3(0, 3, 0));
     k = 2;
   } else if (CAM.mode === 1) {
-    dPos = D.root.localToWorld(_k.d.set(0, 2.9, 2.0));
-    dLook = D.root.localToWorld(_k.l.set(0, 2.2, 40));
+    const HR = NOEL.on ? NOEL.root : D.root;
+    dPos = HR.localToWorld(NOEL.on ? _k.d.set(0, 8.4, -3.6) : _k.d.set(0, 2.9, 2.0));
+    dLook = HR.localToWorld(_k.l.set(0, NOEL.on ? 3.5 : 2.2, 40));
     k = 30;
   } else if (CAM.mode === 2) {
     const a = t * 0.12;
@@ -2486,8 +2540,8 @@ function updateCamera(dt, D) {
     const flat = _k.f.set(F.fwd.x, 0, F.fwd.z); if (flat.lengthSq() < 1e-4) flat.set(0, 0, 1); flat.normalize();
     const dir = _k.t.copy(flat).lerp(F.fwd, 0.45).normalize();
     const dist = F.mode === 'perched' ? 36 : lerp(31, 42, clamp(spdN, 0, 1.2)) - F.flare * 6;
-    dPos = _k.d.copy(F.pos).addScaledVector(dir, -dist).add(new V3(0, 8.5 + F.flare * 3, 0));
-    dLook = _k.l.copy(F.pos).addScaledVector(F.fwd, 16).add(new V3(0, 2.2, 0));
+    dPos = _k.d.copy(F.pos).addScaledVector(dir, -dist).add(new V3(0, 8.5 + F.flare * 3 + NOEL.tilt * 9, 0));
+    dLook = _k.l.copy(F.pos).addScaledVector(F.fwd, 16).add(new V3(0, 2.2 - NOEL.tilt * 13, 0));
     k = 3.4;
   }
   if (CAM.blend < 1) { CAM.blend = Math.min(1, CAM.blend + dt * 0.6); k = lerp(1.2, k, CAM.blend * CAM.blend); }
@@ -2505,7 +2559,8 @@ function updateCamera(dt, D) {
   camera.lookAt(CAM.look);
   const fovT = (CAM.mode === 1 ? 74 : 60) + clamp((F.speed - 30) / 70, 0, 1) * 16 + F.dive * 3;
   CAM.fov = damp(CAM.fov, playing ? fovT : 55, 2, dt);
-  camera.fov = Math.min(CAM.fov + 22 * smooth(1.1, 0.5, camera.aspect), 95);   // dik ekranda yatay görüşü koru camera.updateProjectionMatrix();
+  camera.fov = Math.min(CAM.fov + 22 * smooth(1.1, 0.5, camera.aspect), 95);   // dik ekranda yatay görüşü koru
+  camera.updateProjectionMatrix();
   camera.updateMatrixWorld();
 }
 
@@ -2566,6 +2621,7 @@ class PSys {
         const c1 = t < 0.25 ? t / 0.25 : 1, c2 = t > 0.25 ? (t - 0.25) / 0.75 : 0;
         r = lerp(2.4, 1.9, c1) * (1 - c2 * 0.7); g = lerp(1.7, 0.55, c1) * (1 - c2 * 0.9); b = lerp(0.8, 0.07, c1) * (1 - c2);
         a *= (1 - t) * (1 - t) * 0.32;
+        if (ICE.on) { const q = r; r = b * 1.1; b = q; g *= 1.05; }   // buz mavisi ateş
       } else a *= (1 - t) * Math.min(1, t * 6 + 0.2);
       this.col[k * 4] = r; this.col[k * 4 + 1] = g; this.col[k * 4 + 2] = b; this.col[k * 4 + 3] = a;
     }
@@ -2621,7 +2677,7 @@ function updateFX(dt, D) {
     fireLight.intensity = F.fire * 5500 * fl;
     FIRE_U.pos.value.copy(fireLight.position); FIRE_U.amt.value = F.fire * fl * smooth(120, 10, fireLight.position.y);
   } else { fireLight.intensity = 0; FIRE_U.amt.value = 0; }
-  if (rand() < dt * (F.fire > 0 ? 0 : 0.5)) { // burun deliklerinden duman
+  if (rand() < dt * (F.fire > 0 || NOEL.on ? 0 : 0.5)) { // burun deliklerinden duman
     FX.smoke.spawn(FX.mouth.x, FX.mouth.y + 0.3, FX.mouth.z, F.vel.x * 0.9, F.vel.y * 0.9 + 1, F.vel.z * 0.9, 1.5, 0.4, 2.5, 0.25, 0.24, 0.23, 0.35, 0.5, -0.5);
   }
   const sc = U.uSkyHor.value;
@@ -2632,7 +2688,10 @@ function updateFX(dt, D) {
       return false;
     }
     if (d[o + 6] > d[o + 7] * 0.75 && rand() < 0.04) FX.smoke.spawn(d[o], d[o + 1], d[o + 2], d[o + 3] * 0.3, d[o + 4] * 0.3 + 1, d[o + 5] * 0.3, rr(1.5, 2.8), 5, 16, 0.06, 0.055, 0.05, 0.4, 0.5, -0.8);
-    if (d[o + 1] < groundH(d[o], d[o + 2]) || d[o + 1] < buildingTop(d[o], d[o + 2])) return false;
+    if (d[o + 1] < groundH(d[o], d[o + 2]) || d[o + 1] < buildingTop(d[o], d[o + 2])) {
+      if (U.uSnow.value > 0.1) { meltAt(d[o], d[o + 1], d[o + 2]); if (rand() < 0.12) FX.steam.spawn(d[o], d[o + 1] + 1, d[o + 2], rr(-1, 1), rr(2, 4), rr(-1, 1), rr(1.5, 3), 3, 12, sc.x * 1.6 + 0.08, sc.y * 1.6 + 0.08, sc.z * 1.6 + 0.08, 0.3, 0.6, -0.6); }
+      return false;
+    }
   });
   FX.smoke.update(dt); FX.spray.update(dt); FX.spark.update(dt); FX.steam.update(dt);
 }
@@ -2654,6 +2713,7 @@ function buildLanterns() {
   const lg = new THREE.LatheGeometry(prof, 16);
   const rim = new THREE.CylinderGeometry(0.3, 0.3, 0.12, 12);
   const gp = [], gc = [];
+  for (const p of L) p[1] = Math.max(p[1], gh(p[0], p[2]) + 26, (buildingTop(p[0], p[2]) || 0) + 12);   // yamaca ya da binaya gömülen fener yakılamaz, final de açılmaz
   L.forEach((p, i) => {
     const m = new THREE.MeshStandardMaterial({ color: 0xf3e2c3, roughness: 0.9, emissive: 0x000000, envMapIntensity: 0.6, transparent: true, opacity: 0.96 });
     fogify(m, 'lantern');
@@ -2696,6 +2756,7 @@ function updateLanterns(dt) {
   gp.needsUpdate = gc.needsUpdate = true;
 }
 function igniteLantern(L) {
+  if (NOEL.on) return;
   L.lit = true; litCount++;
   FX.burst(L.g.position, 140, 3.5, 1.6, 0.4, 16);
   AU.chime(litCount);
@@ -2865,6 +2926,462 @@ function updateShips(dt) {
    martı, çan, havai fişek) + hicaz makamında üretken ney ezgisi
    ============================================================ */
 /* ============================================================
+   KAR ve NOEL BABA: kar yağışı, iki geyikli kızak, hediye
+   görevleri, geri sayım, kuzey ışıkları
+   ============================================================ */
+const SNOW = { on: false, pts: null };
+function buildSnow() {
+  const n = COARSE ? 2600 : 7000, r = mulberry32(2026), a = new Float32Array(n * 3);
+  for (let i = 0; i < a.length; i++) a[i] = r();
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(a, 3));
+  const m = new THREE.ShaderMaterial({
+    uniforms: { uTime: U.uTime, uPx: PX, uSnow: U.uSnow, uSkyHor: U.uSkyHor, uLightCol: U.uLightCol },
+    vertexShader: /*glsl*/`uniform float uTime, uPx, uSnow; varying float vA;
+      void main(){
+        const vec3 B = vec3(130.0, 84.0, 130.0);
+        float s = fract(position.x * 91.7 + position.z * 37.3);
+        vec3 p = position * B + vec3(uTime * 2.6 + sin(uTime * 0.7 + s * 40.0) * 1.4, -uTime * (3.6 + s * 3.0), uTime * 1.3 + cos(uTime * 0.6 + s * 60.0) * 1.4);
+        p = mod(p - cameraPosition, B) - B * 0.5;
+        float d = length(p); vec4 mv = viewMatrix * vec4(p + cameraPosition, 1.0);
+        gl_Position = projectionMatrix * mv;
+        float px = (0.10 + 0.12 * s) * uPx / max(-mv.z, 0.5);
+        gl_PointSize = clamp(px, 1.3, 14.0);
+        vA = uSnow * smoothstep(1.5, 6.0, d) * smoothstep(64.0, 34.0, d) * min(1.0, px / 1.3) * step(0.0, p.y + cameraPosition.y);
+      }`,
+    fragmentShader: /*glsl*/`uniform vec3 uSkyHor, uLightCol; varying float vA;
+      void main(){ float r = length(gl_PointCoord - 0.5) * 2.0; float a = smoothstep(1.0, 0.25, r) * vA * 0.8; if (a < 0.01) discard;
+        gl_FragColor = vec4(uSkyHor * 1.5 + uLightCol * 0.25 + 0.06, a); }`,
+    transparent: true, depthWrite: false
+  });
+  SNOW.pts = new THREE.Points(g, m); SNOW.pts.frustumCulled = false; SNOW.pts.layers.set(2); SNOW.pts.renderOrder = 5; scene.add(SNOW.pts);
+}
+function setSnow(v, save = true) {
+  SNOW.on = v; $('snow').checked = v; if (HAT.g) HAT.g.visible = v;
+  if (!playing) U.uSnow.value = v ? 1 : 0;
+  if (save) try { localStorage.setItem('ejder-kar', v ? '1' : '0'); } catch (e) { }
+}
+
+const HAT = { g: null };
+const NOEL = { on: false, root: null, deer: [], ph: 0, toss: 0, cd: 0, done: 0, stars: 0, chapter: -1, count: 0, escort: 0, esPh: 0, ended: false, h0: 0, tilt: 0, combo: 0, breath: 0, puff: 0, targets: [], gifts: [], trail: 0, near: null };
+// Köşe renkli parça: bütün kızak birkaç çizim çağrısına iner
+function tint(g, hex) {
+  g = g.index ? g.toNonIndexed() : g; g.deleteAttribute('uv');
+  const c = new THREE.Color(hex), n = g.attributes.position.count, a = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { a[i * 3] = c.r; a[i * 3 + 1] = c.g; a[i * 3 + 2] = c.b; }
+  g.setAttribute('color', new THREE.BufferAttribute(a, 3)); return g;
+}
+let noelMat, noelGold;
+function partMesh(parts, mat = noelMat) { const m = new THREE.Mesh(mergeGeometries(parts), mat); m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; return m; }
+const sph = (r, x, y, z, sx = 1, sy = 1, sz = 1) => new THREE.SphereGeometry(r, 16, 12).scale(sx, sy, sz).translate(x, y, z);
+const RED = '#b3121d', FUR = '#f4f0ea', SKIN = '#e2ab88', BLACK = '#17130f', BROWN = '#6b4326', TAN = '#a9825c';
+function santaHat() {
+  const p = [new V3(0, 0, 0), new V3(0, 0.3, -0.02), new V3(0.05, 0.55, -0.14), new V3(0.16, 0.62, -0.36)];
+  return [tint(taperTube(p, 0.3, 0.05, 10, 12), RED), tint(new THREE.TorusGeometry(0.29, 0.085, 8, 18).rotateX(Math.PI / 2), FUR), tint(sph(0.11, 0.17, 0.6, -0.4), FUR)];
+}
+function makeDeer(glow) {
+  const g = new THREE.Group(), b = [];
+  b.push(tint(sph(0.42, 0, 1.45, 0, 0.82, 0.9, 1.75), BROWN), tint(sph(0.3, 0, 1.3, 0.1, 0.8, 0.8, 1.7), TAN));
+  b.push(tint(taperTube([new V3(0, 1.55, 0.5), new V3(0, 1.95, 0.78), new V3(0, 2.3, 0.92)], 0.27, 0.17, 8, 10), BROWN));
+  b.push(tint(sph(0.21, 0, 2.38, 1.02, 0.85, 0.9, 1.2), BROWN), tint(sph(0.13, 0, 2.29, 1.3, 0.9, 0.85, 1.4), TAN));
+  b.push(tint(sph(0.12, 0, 1.68, -0.76, 0.8, 1, 0.9), FUR));
+  for (const s of [-1, 1]) {
+    b.push(tint(new THREE.ConeGeometry(0.07, 0.26, 6).rotateZ(-s * 1.1).translate(s * 0.26, 2.47, 0.9), TAN), tint(sph(0.035, s * 0.16, 2.44, 1.16), BLACK));
+    const A = '#d8c3a0';
+    b.push(tint(taperTube([new V3(s * 0.09, 2.52, 0.95), new V3(s * 0.32, 2.85, 0.82), new V3(s * 0.42, 3.2, 0.9), new V3(s * 0.34, 3.48, 1.05)], 0.05, 0.018, 12, 6), A));
+    b.push(tint(taperTube([new V3(s * 0.24, 2.74, 0.86), new V3(s * 0.26, 2.92, 1.06), new V3(s * 0.22, 3.08, 1.16)], 0.035, 0.012, 6, 5), A));
+    b.push(tint(taperTube([new V3(s * 0.4, 3.1, 0.87), new V3(s * 0.58, 3.26, 0.82), new V3(s * 0.62, 3.44, 0.88)], 0.032, 0.012, 6, 5), A));
+  }
+  b.push(tint(new THREE.TorusGeometry(0.4, 0.05, 6, 20).scale(0.92, 1, 1).translate(0, 1.47, 0.38), RED), tint(new THREE.TorusGeometry(0.24, 0.05, 6, 16).rotateX(-0.9).translate(0, 1.88, 0.74), RED));
+  g.add(partMesh(b));
+  const bells = []; for (let k = 0; k < 7; k++) { const a = Math.PI * (k / 6) + Math.PI; bells.push(tint(sph(0.055, Math.cos(a) * 0.38, 1.47 + Math.sin(a) * 0.42, 0.44), '#e8b84a')); }
+  g.add(partMesh(bells, noelGold));
+  const nose = new THREE.Mesh(new THREE.SphereGeometry(glow ? 0.085 : 0.055, 10, 8), glow ? new THREE.MeshBasicMaterial({ color: new THREE.Color(7, 0.35, 0.2) }) : noelMat2());
+  nose.position.set(0, 2.32, 1.49); g.add(nose);
+  g.userData.legs = [];
+  for (const [x, z, front] of [[-0.2, 0.48, 1], [0.2, 0.48, 1], [-0.2, -0.5, 0], [0.2, -0.5, 0]]) {
+    const hip = new THREE.Group(); hip.position.set(x, 1.3, z);
+    hip.add(partMesh([tint(new THREE.CylinderGeometry(0.12, 0.065, 0.68, 8).translate(0, -0.3, 0), BROWN)]));
+    const knee = new THREE.Group(); knee.position.y = -0.62; knee.add(partMesh([tint(new THREE.CylinderGeometry(0.06, 0.045, 0.58, 8).translate(0, -0.28, 0), TAN), tint(new THREE.CylinderGeometry(0.05, 0.075, 0.1, 8).translate(0, -0.6, 0), BLACK)]));
+    hip.add(knee); g.add(hip); g.userData.legs.push({ hip, knee, front, off: (x > 0 ? 0.5 : 0) + (front ? 0 : 2.6) });
+  }
+  return g;
+}
+const noelMat2 = () => fogify(new THREE.MeshStandardMaterial({ color: 0x17130f, roughness: 0.4 }), 'santa2');
+function buildSleigh() {
+  noelMat = fogify(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.62, envMapIntensity: 0.8 }), 'santa');
+  noelGold = fogify(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.28, metalness: 0.9, envMapIntensity: 1.3 }), 'santagold');
+  const root = new THREE.Group(), rig = new THREE.Group(); rig.scale.setScalar(2.5); rig.position.set(0, -0.2, -3.2); root.add(rig);
+  // gövde: yandan görünüş profili (z, y)
+  const sh = new THREE.Shape(); sh.moveTo(-1.75, 0.42); sh.lineTo(1.15, 0.42);
+  sh.bezierCurveTo(1.7, 0.45, 2.15, 0.75, 2.1, 1.35); sh.bezierCurveTo(2.05, 1.75, 1.6, 1.7, 1.68, 1.42); sh.bezierCurveTo(1.6, 1.0, 1.2, 0.9, 0.7, 0.92);
+  sh.lineTo(0, 0.95); sh.bezierCurveTo(-0.35, 1.0, -0.4, 1.25, -0.8, 1.3); sh.bezierCurveTo(-1.35, 1.32, -1.4, 1.55, -1.6, 1.72); sh.bezierCurveTo(-1.8, 1.92, -2.25, 1.9, -2.17, 1.6); sh.bezierCurveTo(-2.05, 1.25, -2.1, 0.7, -1.75, 0.42);
+  const side = d => new THREE.ExtrudeGeometry(sh, { depth: d, bevelEnabled: true, bevelSize: 0.04, bevelThickness: 0.04, bevelSegments: 2, curveSegments: 14 }).rotateY(-Math.PI / 2);
+  const body = [tint(side(1.5).translate(0.75, 0, 0), RED)], gold = [];
+  const out = sh.getPoints(14).map(p => new V3(0, p.y, p.x));
+  for (const s of [-1, 1]) {
+    gold.push(tint(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(out.map(p => new V3(s * 0.8, p.y, p.z)), true), 90, 0.045, 6, true), '#e0ac3e'));
+    gold.push(tint(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[-2.4, 0], [-1, -0.06], [1, -0.06], [2, 0.04], [2.65, 0.4], [2.75, 0.95], [2.4, 1.15], [2.2, 0.9]].map(p => new V3(s * 0.7, p[1], p[0]))), 50, 0.06, 7), '#e0ac3e'));
+    for (const z of [-1.4, -0.1, 1.1]) gold.push(tint(new THREE.CylinderGeometry(0.04, 0.04, 0.5, 6).translate(s * 0.7, 0.18, z), '#e0ac3e'));
+    for (let k = 0; k < 5; k++) gold.push(tint(sph(0.07, s * 0.8, 0.7, -1.3 + k * 0.55), '#e0ac3e'));
+    const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(5, 3, 1) })); lamp.position.set(s * 0.82, 1.62, 1.85); rig.add(lamp);
+  }
+  // arka yüz: oyun boyunca en çok görülen yer (altın çerçeve, çelenk, stop lambaları)
+  body.push(tint(new THREE.BoxGeometry(1.3, 1.02, 0.05).rotateX(-0.2).translate(0, 1.06, -2.09), '#6d0911'));
+  gold.push(tint(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[-.66, .55, -2.0], [.66, .55, -2.0], [.7, 1.05, -2.13], [.66, 1.58, -2.22], [-.66, 1.58, -2.22], [-.7, 1.05, -2.13]].map(q => new V3(...q)), true, 'catmullrom', 0.12), 70, 0.045, 6, true), '#e0ac3e'));
+  body.push(tint(new THREE.TorusGeometry(0.33, 0.1, 8, 26).rotateX(-0.2).translate(0, 1.1, -2.2), '#155a2b'), tint(new THREE.TorusGeometry(0.33, 0.07, 5, 13).rotateX(-0.2).translate(0, 1.1, -2.25), '#1f7a3a'));
+  for (let k = 0; k < 9; k++) { const a = k / 9 * 6.283 + 0.3; body.push(tint(sph(0.045, Math.cos(a) * 0.34, 1.1 + Math.sin(a) * 0.34, -2.31 - Math.sin(a) * 0.06), k % 3 ? '#d0202c' : '#f2c14e')); }
+  for (const q of [-1, 1]) body.push(tint(new THREE.ConeGeometry(0.12, 0.26, 4).rotateZ(q * 1.45).translate(q * 0.13, 0.78, -2.27), '#f4f0ea'), tint(new THREE.ConeGeometry(0.06, 0.26, 4).rotateZ(q * 0.35).translate(q * 0.07, 0.62, -2.25), '#f4f0ea'));
+  gold.push(tint(new THREE.OctahedronGeometry(0.13, 0).scale(1, 1.3, 0.4).translate(0, 1.12, -2.24), '#ffd56a'));
+  for (const q of [-1, 1]) { const l = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 8), new THREE.MeshBasicMaterial({ color: new THREE.Color(6, 0.9, 0.35) })); l.position.set(q * 0.6, 1.72, -2.2); rig.add(l); }
+  // hediye çuvalı
+  body.push(tint(sph(0.6, 0, 1.7, -1.3, 1.08, 0.9, 0.8), '#5d3f22'), tint(new THREE.TorusGeometry(0.42, 0.08, 6, 16).rotateX(Math.PI / 2).translate(0, 2.08, -1.3), '#c9a26a'));
+  [['#1d7a43', -0.3, 2.18, -1.25, 0.34], ['#2456a6', 0.3, 2.2, -1.4, 0.3], ['#d9a62e', 0.02, 2.2, -1.5, 0.26]].forEach(([c, x, y, z, s], i) => {
+    const q = 0.3 + i * 0.5; body.push(tint(new THREE.BoxGeometry(s, s, s).rotateY(q).translate(x, y, z), c), tint(new THREE.BoxGeometry(s * 1.04, s * 1.04, s * 0.2).rotateY(q).translate(x, y, z), FUR)); });
+  rig.add(partMesh(body), partMesh(gold, noelGold));
+  // Noel Baba
+  const santa = new THREE.Group(); santa.position.set(0, 1.42, -0.3); santa.scale.setScalar(1.18); rig.add(santa); NOEL.santa = santa;
+  const sp = [tint(sph(0.5, 0, 0.45, 0, 1, 1.05, 0.9), RED), tint(new THREE.CylinderGeometry(0.47, 0.49, 0.13, 20).scale(1.03, 1, 0.93).translate(0, 0.32, 0), BLACK), tint(new THREE.BoxGeometry(0.2, 0.16, 0.05).translate(0, 0.32, 0.45), '#e0ac3e'), tint(sph(0.09, 0, 0.72, 0.4, 0.8, 2.6, 0.7), FUR)];
+  sp.push(tint(sph(0.27, 0, 1.12, 0.05), SKIN), tint(sph(0.27, 0, 0.98, 0.14, 1.05, 1.15, 0.8), FUR), tint(sph(0.17, 0, 0.78, 0.24, 1, 1.3, 0.7), FUR), tint(sph(0.055, 0, 1.13, 0.33), '#d97f68'));
+  for (const s of [-1, 1]) sp.push(tint(sph(0.09, s * 0.09, 1.05, 0.31, 1.3, 0.6, 0.7), FUR), tint(sph(0.03, s * 0.1, 1.2, 0.285), BLACK),
+    tint(new THREE.CylinderGeometry(0.15, 0.14, 0.7, 10).rotateX(Math.PI / 2).translate(s * 0.2, 0.05, 0.42), RED), tint(new THREE.CylinderGeometry(0.13, 0.15, 0.4, 10).translate(s * 0.2, -0.1, 0.78), BLACK));
+  for (const h of santaHat()) sp.push(h.translate(0, 1.27, 0));
+  sp.push(tint(taperTube([new V3(-0.42, 0.68, 0), new V3(-0.55, 0.45, 0.3), new V3(-0.25, 0.5, 0.68)], 0.15, 0.11, 8, 9), RED), tint(sph(0.12, -0.24, 0.5, 0.74), BLACK));
+  santa.add(partMesh(sp));
+  const arm = new THREE.Group(); arm.position.set(0.44, 0.7, 0); santa.add(arm); NOEL.arm = arm;
+  arm.add(partMesh([tint(new THREE.CylinderGeometry(0.11, 0.15, 0.62, 10).translate(0, -0.3, 0), RED), tint(new THREE.TorusGeometry(0.11, 0.05, 6, 12).rotateX(Math.PI / 2).translate(0, -0.6, 0), FUR), tint(sph(0.12, 0, -0.72, 0), BLACK)]));
+  // iki geyik + dizginler
+  const rp = [];
+  for (const s of [-1, 1]) {
+    const d = makeDeer(s > 0); d.position.set(s * 0.72, -0.1, 4.9); d.userData.x = s; rig.add(d); NOEL.deer.push(d);
+    for (const e of [-1, 1]) rp.push(tint(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new V3(-0.26, 2.0, 0.56), new V3(s * 0.4, 1.7, 2.4), new V3(s * 0.72 + e * 0.36, 1.45, 5.2)]), 14, 0.018, 4), '#3b2416'));
+    rp.push(tint(new THREE.CylinderGeometry(0.035, 0.035, 3.2, 6).rotateX(Math.PI / 2).translate(s * 0.28, 0.95, 3.6), '#7a5230'));
+  }
+  rp.push(tint(new THREE.CylinderGeometry(0.04, 0.04, 1.9, 6).rotateZ(Math.PI / 2).translate(0, 1.0, 5.2), '#7a5230'));
+  rig.add(partMesh(rp));
+  root.visible = false; scene.add(root); NOEL.root = root;
+  // ejderhanın yılbaşı şapkası
+  HAT.g = partMesh(santaHat()); HAT.g.scale.setScalar(1.9); HAT.g.position.set(0, 0.68, 0.25); HAT.g.rotation.x = -0.18; HAT.g.visible = false; D.head.add(HAT.g);
+}
+// --- Teslimat noktaları: üç bölüm
+const CHAPTERS = [['Mahalle turu', 'Dört hediye, dört bölge'], ['Vapura yetiş', 'İki hediye hareket hâlindeki vapurlara'], ['Gece ekspresi', 'Son altı hediye, gece yarısından önce']];
+function freeSpot(x, z) {   // binasız, kuru ve düzgün en yakın yer
+  for (let R = 0; R < 900; R += 12) for (let k = 0; k < Math.max(1, R / 6); k++) {
+    const a = k / Math.max(1, R / 6) * 6.283, px = x + Math.cos(a) * R, pz = z + Math.sin(a) * R;
+    if (landDist(px, pz) < 26) continue;
+    if ([[0, 0], [9, 0], [-9, 0], [0, 9], [0, -9]].some(o => buildingTop(px + o[0], pz + o[1]) > 0)) continue;
+    if (EXCL.some(e => Math.hypot(px - e[0], pz - e[1]) < e[2] + 8)) continue;
+    if (COLL.some(c => c.t === 'c' ? Math.hypot(px - c.x, pz - c.z) < c.r + 14 : px > c.x0 - 14 && px < c.x1 + 14 && pz > c.z0 - 14 && pz < c.z1 + 14)) continue;
+    return [px, pz];
+  }
+  return [x, z];
+}
+function buildNoel() {
+  buildSnow(); buildSleigh(); buildWinter();
+  const L = [
+    [0, 'Galata', 'Elif', 'bir teleskop', -760, 900], [0, 'Sultanahmet', 'Mert', 'kırmızı bir bisiklet', -1010, 2120], [0, 'Kız Kulesi', 'Fener bekçisi', 'sıcacık bir atkı', 927, 1434, 3], [0, 'Üsküdar', 'Zeynep', 'suluboya takımı', 1350, 1130],
+    [1, 'Üsküdar vapuru', 'Kaptan', 'yeni bir pusula', 0, 0, 9, 0], [1, 'Kadıköy vapuru', 'Miço Can', 'bir ağız mızıkası', 0, 0, 9, 1],
+    [2, 'Kadıköy', 'Deniz', 'bir gitar', 2600, 2900], [2, 'Dolmabahçe', 'Saray kedisi', 'bir yumak ip', -660, -40], [2, 'Ortaköy', 'Kumpirci Hasan', 'dev bir kaşık', -760, -1300], [2, 'Levent', 'Gece bekçisi', 'bir satranç takımı', -2750, -2950], [2, 'Bebek', 'Ada', 'kâğıttan bir ejderha', -660, -3080], [2, 'Çamlıca', 'Defne', 'bir kızak', 2480, -420]];
+  const beamG = new THREE.CylinderGeometry(13, 7, 320, 28, 1, true).translate(0, 160, 0);
+  const tiers = [tint(new THREE.CylinderGeometry(0.7, 0.9, 3, 8).translate(0, 1.5, 0), '#5a3a20')];
+  [[5.6, 7, 5.4], [4.4, 6, 9.4], [3.1, 5.4, 13.2]].forEach(([r, h, y]) => tiers.push(tint(new THREE.ConeGeometry(r, h, 14).translate(0, y, 0), '#12401f')));
+  const treeG = mergeGeometries(tiers), treeM = fogify(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9 }), 'xmas');
+  const star = new THREE.OctahedronGeometry(1.1, 0).scale(1, 1.35, 0.5).translate(0, 16.9, 0), starM = new THREE.MeshBasicMaterial({ color: new THREE.Color(3, 2.1, 0.6) });
+  const lp = [], lc = []; for (let i = 0; i < 90; i++) { const u = i / 90, a = i * 0.72, y = 2.6 + u * 13, r = 5.7 * (1 - u) + 0.35; lp.push(Math.cos(a) * r, y, Math.sin(a) * r); lc.push(...[[1, 0.15, 0.1], [0.2, 1, 0.3], [1, 0.75, 0.25], [0.25, 0.5, 1]][i % 4]); }
+  const pts = (p, c, size) => { const g = new THREE.BufferGeometry(), n = p.length / 3; g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); g.setAttribute('aOn', new THREE.Float32BufferAttribute(new Float32Array(n).fill(0), 1)); g.setAttribute('aSize', new THREE.Float32BufferAttribute(new Float32Array(n).fill(size), 1)); return g; };
+  const treeL = pts(lp, lc, 1.5), dotM = lightPointsMaterial('', {}, 1), treeLM = lightPointsMaterial('//MAIN\ncol *= 0.6 + 0.4 * sin(uTime * 2.5 + position.y * 3.0 + position.x);', {}, 1); treeLM.uniforms.uGain.value = 0.5;
+  for (const [ch, n, who, wish, x0, z0, fy, ferry] of L) {
+    const g = new THREE.Group(); let x = x0, z = z0; if (fy === undefined) [x, z] = freeSpot(x0, z0);
+    const y = fy !== undefined ? fy : Math.max(groundH(x, z), 0), r = ferry !== undefined ? 44 : 46;
+    g.position.set(x, y, z);
+    const beam = new THREE.Mesh(beamG, new THREE.ShaderMaterial({
+      uniforms: { uTime: U.uTime, uC: { value: new V3(1, 0.75, 0.3) } }, vertexShader: `varying float vY; varying float vX; void main(){ vY = position.y / 320.0; vX = uv.x; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      fragmentShader: `uniform float uTime; uniform vec3 uC; varying float vY; varying float vX; void main(){ float s = 0.7 + 0.3 * sin(vX * 37.7 + vY * 22.0 - uTime * 2.5); gl_FragColor = vec4(uC * (1.0 - vY) * (1.0 - vY) * 0.75 * s, 1.0); }`,
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
+    beam.layers.set(2); beam.frustumCulled = false;
+    const rp = [], rc = []; for (let k = 0; k < 64; k++) { const a = k / 64 * 6.283, px = Math.cos(a) * r, pz = Math.sin(a) * r; rp.push(px, fy !== undefined ? 1 : Math.max(groundH(x + px, z + pz), buildingTop(x + px, z + pz), 0) - y + 2, pz); rc.push(...(k % 2 ? [1, 0.12, 0.08] : [0.95, 0.95, 0.9])); }
+    const ring = new THREE.Points(pts(rp, rc, 4), dotM); ring.frustumCulled = false;
+    const tree = new THREE.Group(); const tl = new THREE.Points(treeL, treeLM); tree.add(new THREE.Mesh(treeG, treeM), new THREE.Mesh(star, starM), tl); tree.visible = false;
+    g.add(beam, ring, tree); g.visible = false; scene.add(g);
+    NOEL.targets.push({ ch, n, who, wish, g, beam, ring, tree, r, y, ferry, done: false, grow: 0, told: false });
+  }
+  // hediye havuzu ve düşüş noktası göstergesi
+  let dome = new THREE.SphereGeometry(4.6, 16, 6, 0, Math.PI * 2, 0, 1.2).toNonIndexed(); { const q = dome.attributes.position, n = q.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i += 3) { const x = (q.getX(i) + q.getX(i + 1) + q.getX(i + 2)), z = (q.getZ(i) + q.getZ(i + 1) + q.getZ(i + 2)), c = new THREE.Color(Math.floor((Math.atan2(z, x) + Math.PI) / Math.PI * 4) % 2 ? RED : FUR); for (let k = 0; k < 3; k++) { a[(i + k) * 3] = c.r; a[(i + k) * 3 + 1] = c.g; a[(i + k) * 3 + 2] = c.b; } } dome.deleteAttribute('uv'); dome.setAttribute('color', new THREE.BufferAttribute(a, 3)); dome.translate(0, 4.4, 0); }
+  const cords = []; for (let k = 0; k < 8; k++) { const a = k / 8 * 6.283, A = new V3(Math.cos(a) * 4.25, 6.05, Math.sin(a) * 4.25), B = new V3(0, 1.3, 0); cords.push(tint(new THREE.TubeGeometry(new THREE.LineCurve3(A, B), 1, 0.05, 4), '#e8e2d4')); }
+  const chuteG = mergeGeometries([dome, ...cords]), chuteM = fogify(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8, side: THREE.DoubleSide }), 'santa2');
+  const cols = ['#c2202b', '#1d7a43', '#2456a6', '#d9a62e', '#7a2f8f'];
+  for (let i = 0; i < 15; i++) {
+    const m = partMesh([tint(new THREE.BoxGeometry(2.6, 2.6, 2.6), cols[i % 5]), tint(new THREE.BoxGeometry(2.7, 2.7, 0.5), FUR), tint(new THREE.BoxGeometry(0.5, 2.7, 2.7), FUR), tint(new THREE.TorusGeometry(0.55, 0.17, 6, 12).translate(0.5, 1.75, 0), FUR), tint(new THREE.TorusGeometry(0.55, 0.17, 6, 12).translate(-0.5, 1.75, 0), FUR)]);
+    const ch = new THREE.Mesh(chuteG, chuteM); ch.castShadow = true; ch.frustumCulled = false; m.add(ch);
+    m.visible = false; scene.add(m); NOEL.gifts.push({ m, ch, v: new V3(), on: false, t: 0 });
+  }
+  buildCheer();
+  NOEL.aim = new THREE.Mesh(new THREE.RingGeometry(5.2, 7, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.8, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
+  NOEL.aim.layers.set(2); NOEL.aim.visible = false; NOEL.aim.renderOrder = 6; scene.add(NOEL.aim);
+}
+/* Kış ayrıntıları: Boğaz'a inen buzlar, kardan adamlar, ışık zincirleri, baca dumanı, ateşle eriyen kar */
+const WINTER = { floes: null, lights: null, men: [], found: 0, puff: 0, told: false }, ICE = { on: false };
+const MELT = U.uMelt.value;
+function meltAt(x, y, z) {   // ejderin ateşi değdiği yerdeki karı eritir
+  let b = MELT[0]; for (const m of MELT) { if (m.w > 0 && Math.hypot(m.x - x, m.y - y, m.z - z) < Math.max(m.w, 9)) { m.w = Math.min(24, m.w + 0.5); m.x = lerp(m.x, x, 0.04); m.y = lerp(m.y, y, 0.04); m.z = lerp(m.z, z, 0.04); return; } if (m.w < b.w) b = m; }
+  b.set(x, y, z, 5);
+}
+function buildWinter() {
+  // Şubat 1954'te Tuna'nın buzları Karadeniz'den Boğaz'a inmişti
+  const r = mulberry32(1954), N = COARSE ? 380 : 900, L = [], up = new V3(0, 1, 0);
+  for (let c = 0; c < 600 && L.length < N; c++) {
+    const z = r() < 0.62 ? lerp(-1900, 2300, r()) : lerp(-8800, -1900, r()), s = straitAt(z), cx = s[0] + (r() - .5) * 0.75 * s[1], cz = z, own = [], k = 10 + r() * 26 | 0;
+    for (let i = 0; i < k * 3 && own.length < k && L.length < N; i++) { const a = r() * 6.283, d = Math.sqrt(r()) * (30 + k * 6), R = 2.5 + Math.pow(r(), 2) * 13, x = cx + Math.cos(a) * d, zz = cz + Math.sin(a) * d;
+      if (landDist(x, zz) > -14 - R || own.some(q => Math.hypot(q[0] - x, q[1] - zz) < (q[2] + R) * 0.92)) continue; const q = [x, zz, R, r() * 6.283]; own.push(q); L.push(q); }
+  }
+  let g = new THREE.CylinderGeometry(1, 0.9, 1, 11, 1); { const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), a = Math.atan2(z, x), f = Math.hypot(x, z) < .01 ? 1 : 0.78 + 0.22 * Math.sin(a * 3 + 1) * Math.cos(a * 2); p.setX(i, x * f); p.setZ(i, z * f); } } g = g.toNonIndexed(); g.computeVertexNormals();
+  const m = fogify(new THREE.MeshStandardMaterial({ color: 0xe4eef4, roughness: 0.75, envMapIntensity: 1.1 }), 'floe', sh => {
+    sh.uniforms.uTime = U.uTime;
+    sh.vertexShader = 'uniform float uTime;\n' + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+      { float ph = instanceMatrix[3].x * 0.13 + instanceMatrix[3].z * 0.07; transformed.y += sin(uTime * 0.8 + ph) * 0.14 + (position.x * sin(uTime * 0.7 + ph) + position.z * cos(uTime * 0.6 + ph * 1.3)) * 0.09; transformed.xz += vec2(sin(uTime * 0.05 + ph), cos(uTime * 0.04 + ph)) * 0.8; }`);
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uSnowGlow;').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += uSnowGlow * 2.0;'); });
+  const F0 = new THREE.InstancedMesh(g, m, L.length), M = new THREE.Matrix4(), q = new THREE.Quaternion();
+  L.forEach((f, i) => { F0.setMatrixAt(i, M.compose(new V3(f[0], 0.12, f[1]), q.setFromAxisAngle(up, f[3]), new V3(f[2], 1.1, f[2] * lerp(0.6, 1, r())))); F0.setColorAt(i, new THREE.Color().setScalar(lerp(0.82, 1.12, r()))); });
+  F0.layers.set(2); F0.receiveShadow = true; F0.computeBoundingSphere(); scene.add(F0); WINTER.floes = F0; WINTER.fl = L;
+  // Galata'da sarmal ışıklar, Kız Kulesi adasında halka
+  const lp = [], lc = [], C = [[1, 0.18, 0.12], [1, 0.72, 0.25], [0.2, 0.9, 0.35], [0.3, 0.55, 1]], H = GALATA.top - GALATA.y0;
+  for (let i = 0; i < 300; i++) { const u = i / 300, a = u * 6.283 * 7, R = lerp(9.4, 8.7, u); lp.push(GALATA.x + Math.cos(a) * R, GALATA.y0 + 3 + u * (H - 12), GALATA.z + Math.sin(a) * R); lc.push(...C[i % 4]); }
+  for (let i = 0; i < 90; i++) { const u = i / 90, a = u * 6.283 * 5, R = 8.9 * (1 - u) + 0.3; lp.push(GALATA.x + Math.cos(a) * R, GALATA.top + 1 + u * 16.5, GALATA.z + Math.sin(a) * R); lc.push(...C[(i >> 1) % 4]); }
+  const lg = new THREE.BufferGeometry(), n = lp.length / 3; lg.setAttribute('position', new THREE.Float32BufferAttribute(lp, 3)); lg.setAttribute('color', new THREE.Float32BufferAttribute(lc, 3)); lg.setAttribute('aOn', new THREE.Float32BufferAttribute(new Float32Array(n), 1)); lg.setAttribute('aSize', new THREE.Float32BufferAttribute(new Float32Array(n).fill(1.5), 1));
+  WINTER.lights = new THREE.Points(lg, lightPointsMaterial('//MAIN\ncol *= 0.65 + 0.35 * sin(uTime * 3.0 + position.y * 0.9);', {}, 0.3)); WINTER.lights.frustumCulled = false; scene.add(WINTER.lights);
+  // beş dev kardan adam: hepsini bulan ejder buz mavisi ateş püskürtür
+  const SN = '#e9eef4', b = [tint(sph(2.7, 0, 2.2, 0), SN), tint(sph(1.95, 0, 5.6, 0), SN), tint(sph(1.4, 0, 8.3, 0), SN), tint(new THREE.ConeGeometry(0.26, 1.7, 8).rotateX(Math.PI / 2).translate(0, 8.3, 2.0), '#e8762c'), tint(new THREE.TorusGeometry(1.35, 0.32, 8, 20).rotateX(Math.PI / 2).translate(0, 7.1, 0), '#b3121d'), tint(new THREE.BoxGeometry(0.55, 2.3, 0.25).rotateX(-0.12).translate(0.7, 6.0, 1.85), '#b3121d')];
+  for (const e of [-1, 1]) b.push(tint(sph(0.2, e * 0.5, 8.75, 1.22), BLACK), tint(taperTube([new V3(e * 1.7, 6, 0), new V3(e * 3.2, 7, 0.2), new V3(e * 4.2, 8.3, 0.1)], 0.16, 0.06, 6, 6), '#4a3020'), tint(taperTube([new V3(e * 3.4, 7.2, 0.2), new V3(e * 4.2, 7.3, 0.5)], 0.08, 0.04, 4, 5), '#4a3020'));
+  for (const y of [4.7, 5.5, 6.3]) b.push(tint(sph(0.2, 0, y, 1.85), BLACK)); for (let k = -2; k <= 2; k++) b.push(tint(sph(0.11, k * 0.26, 7.75 + Math.abs(k) * 0.09, 1.3), BLACK));
+  const hat = [tint(new THREE.CylinderGeometry(1.7, 1.7, 0.22, 20).translate(0, 9.45, 0), BLACK), tint(new THREE.CylinderGeometry(1.0, 1.1, 1.7, 18).translate(0, 10.3, 0), BLACK), tint(new THREE.CylinderGeometry(1.12, 1.14, 0.35, 18).translate(0, 9.75, 0), '#b3121d')];
+  for (const [n, x0, z0] of [['Taksim', -1010, 260], ['Gülhane', -760, 2080], ['Moda', 2420, 2560], ['Emirgan', -900, -5000], ['Kandilli', 900, -3650]]) {
+    const [x, z] = freeSpot(x0, z0), G = new THREE.Group(), body = partMesh(b.map(q => q.clone())), h = partMesh(hat.map(q => q.clone())); body.frustumCulled = h.frustumCulled = true; G.add(body, h); G.position.set(x, groundH(x, z) - 0.6, z); G.scale.setScalar(1.7);
+    const w = straitAt(z); G.rotation.y = Math.atan2(w[0] - x, 0.001); G.visible = false; scene.add(G); WINTER.men.push({ n, G, h, found: false, t: 0 });
+  }
+  try { ICE.on = localStorage.getItem('ejder-buz') === '1'; } catch (e) { }
+}
+function updateWinter(dt) {
+  const v = U.uSnow.value, W = WINTER, on = v > 0.02; W.floes.visible = W.lights.visible = on; for (const M of W.men) M.G.visible = on; for (const q of W.deck) q.visible = on; if (W.peng) W.peng.visible = on;
+  let hot = 0; for (const m of MELT) { m.w = Math.max(0, m.w - dt * 0.3); hot += m.w; } U.uMeltOn.value = hot > 0 ? 1 : 0;
+  if (!on) return;
+  W.floes.position.y = lerp(-1.6, 0, v); W.lights.material.uniforms.uGain.value = v;
+  // çatı bacalarından tüten duman
+  W.puff += dt * 7; while (W.puff > 1) { W.puff--; const a = Math.atan2(camera.matrixWorld.elements[8], camera.matrixWorld.elements[10]) + Math.PI + rr(-0.75, 0.75), d = rr(70, 520), x = camera.position.x + Math.sin(a) * d, z = camera.position.z + Math.cos(a) * d, h = buildingTop(x, z), sc = U.uSkyHor.value;
+    if (h > 0 && h < 60) for (let k = 0; k < 3; k++) FX.smoke.spawn(x, h + 2 + k * 1.6, z, rr(0.6, 1.8), rr(1.6, 2.6), rr(0.2, 1.1), rr(4, 7), 1.6 + k * 0.5, rr(9, 13), sc.x * 1.1 + 0.05, sc.y * 1.1 + 0.05, sc.z * 1.1 + 0.055, 0.2, 0.15, -0.15); }
+  if (!playing || F.mode !== 'flying') return;
+  if (!W.told && F.pos.y < 70 && W.fl.some(f => Math.abs(f[0] - F.pos.x) < 60 && Math.abs(f[1] - F.pos.z) < 60)) { W.told = true; toast('1954 kışındaki gibi: Tuna\'nın buzları Boğaz\'a indi'); }
+  if (W.peng && !W.pengSeen && W.peng.position.distanceTo(F.pos) < 130) { W.pengSeen = true; toast('Penguenler yanlış iskelede inmiş'); for (let k = 0; k < 4; k++) setTimeout(() => AU.tone('square', 520 + k * 40, 300, 0.16, 0.05), k * 190); }
+  for (const M of W.men) {
+    const d = M.G.position.distanceTo(F.pos);
+    if (!M.found) { if (d < 900 && rand() < dt * 7) FX.spark.spawn(M.G.position.x + rr(-5, 5), M.G.position.y + rr(5, 24), M.G.position.z + rr(-5, 5), 0, 1.5, 0, 1.4, 1.1, 0.1, 1.2, 1.9, 3, 1, 0.3, 0);
+      if (d < 95) { M.found = true; M.t = 3; W.found++; AU.jingle(1); AU.chime(W.found + 3); _n.w.copy(M.G.position); _n.w.y += 15; FX.burst(_n.w, 110, 1.6, 2.2, 3, 15);
+        toast(`${M.n} kardan adamı selam verdi · ${W.found} / 5`);
+        if (W.found === 5) { ICE.on = true; try { localStorage.setItem('ejder-buz', '1'); } catch (e) { } setTimeout(() => toast('Beşi de tamam: ejderin ateşi artık buz mavisi'), 1800); } } }
+    else if (M.t > 0) { M.t = Math.max(0, M.t - dt); const k = Math.sin(clamp(1 - M.t / 3, 0, 1) * Math.PI); M.h.position.set(k * 1.2, k * 2.6, 0); M.h.rotation.z = -k * 0.5; M.G.rotation.z = Math.sin(M.t * 7) * 0.05 * k; }
+  }
+}
+let hopMat;
+function hopGeo(items) {   // items: [parçalar, x, y, z, ölçek, dönüş, faz]
+  const out = []; for (const [parts, x, y, z, k, ry, ph] of items) for (const q of parts) { const g = q.clone().scale(k, k, k).rotateY(ry).translate(x, y, z), n = g.attributes.position.count; g.setAttribute('aPh', new THREE.BufferAttribute(new Float32Array(n).fill(ph), 1)); out.push(g); }
+  return mergeGeometries(out);
+}
+const lowSph = (r, x, y, z, sx = 1, sy = 1, sz = 1) => new THREE.SphereGeometry(r, 9, 7).scale(sx, sy, sz).translate(x, y, z);
+function buildCheer() {
+  hopMat = fogify(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8 }), 'crowd', sh => { sh.uniforms.uTime = U.uTime; sh.uniforms.uCN = U.uNight;
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uCN;').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += diffuseColor.rgb * vec3(1.0, 0.8, 0.55) * uCN * 0.42;');
+    sh.vertexShader = 'uniform float uTime; attribute float aPh;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\ntransformed.y += max(0.0, sin(uTime * 6.0 + aPh * 5.0)) * (0.35 + 0.5 * fract(aPh * 0.37));'); });
+  const coat = ['#b3121d', '#24508f', '#1f7a3a', '#d9a62e', '#7a2f8f', '#e8e2d4'], who = coat.map((c, i) => [tint(new THREE.CylinderGeometry(0.3, 0.52, 1.5, 9).translate(0, 0.95, 0), c), tint(lowSph(0.32, 0, 2.0, 0), SKIN), tint(new THREE.ConeGeometry(0.34, 0.55, 8).translate(0, 2.42, 0), coat[(i + 2) % 6]),
+    ...[-1, 1].map(e => tint(new THREE.CylinderGeometry(0.09, 0.11, 0.95, 6).rotateZ(-e * 0.55).translate(e * 0.55, 1.95, 0), c))]);
+  for (const T of NOEL.targets) if (T.ferry === undefined && T.n !== 'Kız Kulesi') {
+    const it = []; for (let i = 0; i < 22; i++) { const a = i / 22 * 6.283 + (i % 3) * 0.1, d = 8.5 + (i % 3) * 2.1, x = Math.cos(a) * d, z = Math.sin(a) * d; it.push([who[(i * 5 + T.n.length) % 6], x, groundH(T.g.position.x + x, T.g.position.z + z) - T.y, z, i % 4 ? 1.25 : 0.85, -a - Math.PI / 2, i * 1.37]); }
+    T.crowd = new THREE.Mesh(hopGeo(it), hopMat); T.crowd.castShadow = true; T.crowd.visible = false; T.g.add(T.crowd);
+  }
+  // Kız Kulesi açığındaki buzda beş penguen
+  let f = null, bd = 1e9; for (const q of WINTER.fl) if (q[2] > 8) { const d = Math.hypot(q[0] - 860, q[1] - 1300); if (d < bd) { bd = d; f = q; } }
+  if (f) {
+    const O = '#ee8a2a', pg = [tint(lowSph(0.62, 0, 1.0, 0, 0.9, 1.45, 0.85), '#15171c'), tint(lowSph(0.52, 0, 0.95, 0.17, 0.85, 1.4, 0.8), '#f2f2ee'), tint(lowSph(0.4, 0, 2.05, 0.05), '#15171c'), tint(lowSph(0.2, 0, 2.0, 0.3, 1.2, 0.9, 0.7), '#f2f2ee'), tint(new THREE.ConeGeometry(0.11, 0.4, 6).rotateX(Math.PI / 2).translate(0, 2.02, 0.56), O), tint(new THREE.TorusGeometry(0.36, 0.1, 6, 14).rotateX(Math.PI / 2).translate(0, 1.72, 0.03), RED), ...[-1, 1].flatMap(e => [tint(lowSph(0.16, e * 0.24, 0.1, 0.22, 1, 0.4, 1.6), O), tint(lowSph(0.4, e * 0.62, 1.1, 0, 0.22, 1.15, 0.6), '#15171c'), tint(lowSph(0.05, e * 0.17, 2.14, 0.37), '#15171c')])];
+    const it = []; for (let i = 0; i < 5; i++) { const a = i * 1.26, d = i ? f[2] * 0.36 : 0; it.push([pg, Math.cos(a) * d, 0, Math.sin(a) * d, 1.15 + (i % 2) * 0.35, a * 2.1, i * 2.3]); }
+    const m = new THREE.Mesh(hopGeo(it), hopMat); m.position.set(f[0], 0.75, f[1]); m.castShadow = true; m.layers.set(2); m.visible = false; scene.add(m); WINTER.peng = m; WINTER.pengSeen = false;
+  }
+  // süslü vapurlar
+  const C = [[1, 0.18, 0.12], [1, 0.72, 0.25], [0.2, 0.9, 0.35], [0.3, 0.55, 1]], p = [], c = []; let n = 0; const put = (x, y, z) => { p.push(x, y, z); c.push(...C[n++ % 4]); };
+  for (const e of [-1, 1]) { for (let z = -22; z <= 22; z += 2) put(e * 5.95, 6.25, z); for (let z = -15; z <= 15; z += 2) put(e * 5.45, 8.7, z); }
+  for (const e of [-1, 1]) for (let k = 1; k < 16; k++) { const u = k / 16; put(0, lerp(13.6, 4.2, u) - Math.sin(u * Math.PI) * 1.2, lerp(-3, e * 29, u)); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); g.setAttribute('aOn', new THREE.Float32BufferAttribute(new Float32Array(n), 1)); g.setAttribute('aSize', new THREE.Float32BufferAttribute(new Float32Array(n).fill(1.3), 1));
+  WINTER.deck = []; for (const S of SHIPS) if (S.type === 'ferry') { const q = new THREE.Points(g, WINTER.lights.material); q.frustumCulled = false; q.visible = false; S.g.add(q); WINTER.deck.push(q); }
+}
+/* Kartpostal: o anki kareyi pullu, damgalı bir yılbaşı kartına çevirir */
+const CARD = { want: false, note: 'Resme basılı tutarak ya da sağ tıklayarak da kaydedebilirsin.' };
+const FRAMED = !!(window.claude && window.claude.use); let saver = null;   // claude.ai çerçevesi düz indirmeyi engeller, izinli yolu kullanırız
+function takeCard() { if (!playing) return; if (paused) setPause(false); CARD.want = true; }
+function makeCard() {
+  const src = renderer.domElement, W = 1600, H = 1130, m = 44, iw = W - 2 * m, ih = 860, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const c = cv.getContext('2d'), s = Math.max(iw / src.width, ih / src.height), sw = iw / s, sh = ih / s, now = new Date(), yil = now.getMonth() > 5 ? now.getFullYear() + 1 : now.getFullYear(), kis = NOEL.on || SNOW.on;
+  c.fillStyle = '#f6efe0'; c.fillRect(0, 0, W, H); c.imageSmoothingQuality = 'high'; c.drawImage(src, (src.width - sw) / 2, (src.height - sh) / 2, sw, sh, m, m, iw, ih);
+  c.strokeStyle = 'rgba(80,50,20,.35)'; c.lineWidth = 2; c.strokeRect(m, m, iw, ih);
+  c.fillStyle = '#8f1620'; c.font = '600 96px "Cormorant Garamond", Georgia, serif'; c.fillText(kis ? "Boğaz'dan mutlu yıllar" : "Boğaz'dan selamlar", m + 6, 1012);
+  c.fillStyle = '#5d5145'; c.font = '500 30px Manrope, Arial, sans-serif'; c.fillText(NOEL.on ? `${NOEL.done ? NOEL.done + ' hediye dağıtıldı' : 'Noel Baba yola çıktı'} · Hoş geldin ${yil}` : kis ? `Karlı bir akşamdan · Hoş geldin ${yil}` : `${litCount ? litCount + ' fener yakıldı' : 'Galata Kulesi’nden kalkış'} · Boğazın Ejderi`, m + 10, 1066);
+  // tırtıklı pul
+  const px = W - m - 178, py = 926, pw = 158, ph = 178; c.fillStyle = '#fffaf0'; c.fillRect(px, py, pw, ph); c.fillStyle = '#f6efe0'; for (let i = 0; i <= 12; i++) for (const [x, y] of [[px + i * pw / 12, py], [px + i * pw / 12, py + ph], [px, py + i * ph / 12], [px + pw, py + i * ph / 12]]) { c.beginPath(); c.arc(x, y, 4.6, 0, 7); c.fill(); }
+  c.fillStyle = kis ? '#a5131f' : '#123a4d'; c.fillRect(px + 14, py + 14, pw - 28, ph - 28); c.save(); c.translate(px + pw / 2, py + 84); c.fillStyle = '#f7e6c4';
+  c.beginPath(); c.moveTo(0, -50); c.bezierCurveTo(14, -30, 15, -8, 0, 14); c.bezierCurveTo(-15, -8, -14, -30, 0, -50); c.moveTo(-5, 14); c.bezierCurveTo(-34, 6, -34, -24, -25, -42); c.bezierCurveTo(-20, -22, -14, -6, -5, 14); c.moveTo(5, 14); c.bezierCurveTo(34, 6, 34, -24, 25, -42); c.bezierCurveTo(20, -22, 14, -6, 5, 14); c.rect(-2, 14, 4, 30); c.fill();   // lale
+  c.font = '700 15px Manrope, Arial, sans-serif'; c.textAlign = 'center'; c.fillText('BOĞAZ POSTASI', 0, 66); c.restore();
+  // damga
+  c.save(); c.translate(px - 62, py + 92); c.rotate(-0.2); c.strokeStyle = c.fillStyle = 'rgba(40,46,66,.72)'; c.lineWidth = 3.5; for (const r of [70, 45]) { c.beginPath(); c.arc(0, 0, r, 0, 7); c.stroke(); }
+  c.textAlign = 'center'; c.font = '700 17px Manrope, Arial, sans-serif'; c.fillText(now.toLocaleDateString('tr-TR', { day: '2-digit', month: '2-digit' }), 0, -3); c.fillText(String(now.getFullYear()), 0, 18);
+  const tx = 'İSTANBUL · ORTAKÖY · '; for (let i = 0; i < tx.length; i++) { c.save(); c.rotate(i / tx.length * 6.283); c.fillText(tx[i], 0, -52); c.restore(); }
+  for (let k = -2; k <= 2; k++) { c.beginPath(); for (let x = 74; x < 190; x += 4) c[x === 74 ? 'moveTo' : 'lineTo'](x, k * 14 + Math.sin(x * 0.09) * 5); c.stroke(); } c.restore();
+  const url = cv.toDataURL('image/jpeg', 0.92); $('cardimg').src = url; $('cardsave').href = url; CARD.cv = cv; CARD.bytes = Uint8Array.from(atob(url.split(',')[1]), q => q.charCodeAt(0)); $('cardnote').textContent = CARD.note;
+  $('cardshare').style.display = !FRAMED && navigator.canShare && navigator.share ? '' : 'none';
+  if (document.pointerLockElement) document.exitPointerLock(); AU.burst('highpass', 3000, 1800, 1, 0.07, 0.3); setPause(true); $('card').style.display = 'grid';
+}
+const TXT = {
+  ejder: { sub: "Galata'nın tepesinde, gün batarken uyandın.", story: "Boğaz'ın üstünde 36 kâğıt fener sönük süzülüyor. Kanatlarınla havalan, nefesinle hepsini yak; gece çökerken şehir de seninle birlikte ışıklansın.", tip: "İpucu: köprülerin altından geçmeyi dene. Levent'teki gökdelenlerin arasında altın halkalar seni bekliyor.", flap: 'Kanat', flapT: 'Kanat çırp (basılı tut)', flapS: 'Çırp (basılı tut)', fire: 'Ateş', fireT: 'Ateş püskürt', fireS: 'Fenerleri yak', dive: 'Kanatları topla, dalışa geç', brake: 'Kanatları aç, frenle', bar: 'Kanat gücü', swap: 'Noel Baba ile uç' },
+  noel: { sub: "Noel Baba bu yıl kestirmeden, Boğaz'dan geçiyor.", story: 'İki geyiğin dizginleri sende. Işık sütunlarının üstünden geçerken hediyeleri bırak; her teslimatta bir yılbaşı ağacı yansın.', tip: 'İpucu: parlak halka hediyenin düşeceği yeri gösterir, yeşilken bırak. Son hediyeden sonra gökyüzünden ayrılma.', flap: 'Koştur', flapT: 'Geyikleri koştur (basılı tut)', flapS: 'Geyikleri hızlandır', fire: 'Hediye', fireT: 'Hediye bırak', fireS: 'Işık sütununa bırak', dive: 'Dalışa geç', brake: 'Frenle', bar: 'Geyik gücü', swap: 'Ejder ile uç' }
+};
+const ICON = { ejder: '', noel: '<path d="M2 12h18v4H2zM4 16h14v12H4zM11 12v16M11 12C7 12 4 9 6 6.500s5 1 5 5.500c0-4.500 3-8 5-5.500s-1 5.500-5 5.500z" fill="none" stroke="#ffd98a" stroke-width="1.6" stroke-linejoin="round"/>' };
+function hudCount() { $('lcount').textContent = NOEL.on ? `${NOEL.done} / ${NOEL.targets.length}` : `${litCount} / ${LANTERNS.length}`; }
+function setMode(m, save = true) {
+  const on = m === 'noel', x = TXT[m]; NOEL.on = on;
+  if (on && NOEL.done === NOEL.targets.length) {   // yeni tur
+    NOEL.done = NOEL.stars = 0; NOEL.chapter = -1; NOEL.ended = false;
+    for (const T of NOEL.targets) { T.done = T.told = false; T.grow = 0; T.beam.visible = T.ring.visible = true; T.tree.visible = false; if (T.crowd) T.crowd.visible = false; }
+  }
+  NOEL.root.visible = on; D.root.visible = !on; NOEL.escort = 0; NOEL.count = 0; NOEL.tilt = 0; NOEL.combo = 0; $('place').style.fontSize = '';
+  AU.carol = AU.next = null; if (AU.on) AU.nextNote = AU.ctx.currentTime + 1;
+  for (const L of LANTERNS) L.g.visible = !on; lantGlow.visible = !on;
+  for (const T of NOEL.targets) T.g.visible = on && (T.done || T.ch === NOEL.chapter);
+  for (const G of NOEL.gifts) { G.on = false; G.m.visible = false; } NOEL.aim.visible = false;
+  F.fire = 0; F.fuel = 1; finaleT = 0; BRIDGE_U.uMode.value = 0; fireLight.intensity = 0; fireLight.color.set(on ? 0xffb878 : ICE.on ? 0x5aa8ff : 0xff8a3a); fireLight.distance = on ? 60 : 260;
+  setMahya(on ? 'MUTLU YILLAR' : 'HOŞ GELDİN EJDER');
+  for (const k of ['sub', 'story', 'tip', 'flapT', 'flapS', 'fireT', 'fireS', 'dive', 'brake']) for (const e of document.querySelectorAll(`[data-t="${k}"]`)) e.textContent = x[k];
+  for (const e of document.querySelectorAll('[data-t="flap"]')) e.textContent = x.flap; for (const e of document.querySelectorAll('[data-t="fire"]')) e.textContent = x.fire;
+  $('stam').firstElementChild.textContent = x.bar; $('swap').textContent = x.swap;
+  if (!ICON.ejder) ICON.ejder = $('lc').firstElementChild.innerHTML; $('lc').firstElementChild.innerHTML = ICON[m];
+  for (const b of document.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed', b.dataset.mode === m);
+  hudCount();
+  if (on && !SNOW.on) setSnow(true, false);
+  if (!playing) { TOD.hour = on ? 19.7 : 19.3; atmoTimer = 99; envTimer = 99; }
+  else if (on && NOEL.chapter < 0) nextChapter();
+  if (save) try { localStorage.setItem('ejder-kip', m); } catch (e) { }
+}
+function bigText(a, b, dur = 4.5, big = false) { const p = $('place'); p.style.fontSize = big ? 'clamp(90px,24vh,200px)' : ''; p.textContent = a; const s = document.createElement('small'); s.textContent = b; p.append(s); p.style.opacity = 1; placeT = dur; }
+function nextChapter() {
+  NOEL.chapter++; const c = CHAPTERS[NOEL.chapter]; if (!c) return;
+  for (const T of NOEL.targets) if (T.ch === NOEL.chapter) T.g.visible = NOEL.on;
+  if (NOEL.on) { bigText(c[0], `Bölüm ${NOEL.chapter + 1} · ${c[1]}`, 5.5); AU.hoho(); }
+}
+const _n = { p: new V3(), v: new V3(), w: new V3(), q: new THREE.Quaternion() };
+const activeT = () => NOEL.targets.filter(T => T.ch === NOEL.chapter && !T.done);
+function giftStep(p, v, dt, act) {   // hem gerçek hediye hem nişangâh aynı hesabı kullanır
+  v.y = Math.max(v.y - 16 * dt, -23); const k = Math.exp(-0.45 * dt); v.x *= k; v.z *= k;
+  for (const T of act) { const dx = T.g.position.x - p.x, dz = T.g.position.z - p.z, d = Math.hypot(dx, dz); if (d < T.r * 1.5) { v.x += (dx * 0.9 - v.x * 0.9) * dt; v.z += (dz * 0.9 - v.z * 0.9) * dt; break; } }
+  p.addScaledVector(v, dt);
+}
+function giftFloor(x, z, act) {
+  let f = Math.max(groundH(x, z), buildingTop(x, z), 0);
+  for (const T of act) if (T.ferry !== undefined || T.n === 'Kız Kulesi') { if (Math.hypot(x - T.g.position.x, z - T.g.position.z) < T.r * 0.6) f = Math.max(f, T.g.position.y); }
+  return f;
+}
+function dropGift() {
+  const G = NOEL.gifts.find(g => !g.on); if (!G) return;
+  G.on = true; G.t = 0; G.m.visible = true; NOEL.cd = 0.55; NOEL.toss = 1;
+  G.m.position.copy(F.pos).addScaledVector(F.fwd, -6).addScaledVector(F.up, -2.5); G.v.copy(F.vel); G.v.y -= 3; AU.toss();
+}
+function landGift(G, act) {
+  const p = G.m.position; G.on = false; G.m.visible = false;
+  let best = null, bd = 1e9; for (const T of act) { const d = Math.hypot(T.g.position.x - p.x, T.g.position.z - p.z); if (d < bd) { bd = d; best = T; } }
+  if (best && bd < best.r) {
+    const st = bd < 15 ? 3 : bd < 30 ? 2 : 1; best.done = true; NOEL.done++; NOEL.stars += st; hudCount();
+    best.beam.visible = false; best.ring.visible = false; best.tree.visible = true; best.grow = 0; if (best.crowd) best.crowd.visible = true;
+    _n.w.copy(best.g.position); _n.w.y += 8;
+    FX.burst(_n.w, 120, 3, 0.4, 0.3, 20); FX.burst(_n.w, 90, 0.5, 2.6, 0.7, 16); AU.chime(NOEL.done + 2); AU.hoho();
+    NOEL.combo = st === 3 ? NOEL.combo + 1 : 0; if (st === 3) SLOW.t = 1.1;
+    toast(`${'★'.repeat(st)}${'☆'.repeat(3 - st)} ${best.n}: ${best.who} hediyesini aldı`);
+    if (NOEL.combo > 1) toast(`Tam isabet serisi ×${NOEL.combo}`);
+    if (!activeT().length) { if (NOEL.chapter < CHAPTERS.length - 1) setTimeout(() => { if (!activeT().length) nextChapter(); }, 2600); else { NOEL.count = 11.5; todTarget = null; NOEL.h0 = TOD.hour < 5 ? 23.4 : TOD.hour; } }
+  } else {
+    if (p.y < 1.5 && groundH(p.x, p.z) < 0.5) { FX.splash(p.x, p.z, 0.5); AU.splash(0.5); if (best) toast('Hediye suya düştü, çuvalda daha var'); }
+    else { FX.burst(p, 40, 1.4, 1.5, 1.8, 9); if (best && bd < 260) toast(`Az kaldı: ${Math.round(bd - best.r)} m dışarıda`); }
+  }
+}
+function updateNoel(dt) {
+  const sT = SNOW.on ? 1 : 0; U.uSnow.value += clamp(sT - U.uSnow.value, -dt * 0.35, dt * 0.35);
+  SNOW.pts.visible = U.uSnow.value > 0.01;
+  { const g = Math.max(U.uDusk.value * 1.15, U.uNight.value); U.uSnowGlow.value.set(0.056, 0.068, 0.096).multiplyScalar(g).addScaledVector(U.uSkyHor.value, 0.21 * smooth(0.42, 0.08, U.uSunDir.value.y) * (1 - U.uNight.value)); }   // kar geceyi aydınlatır, alçak güneşte göğün rengini alır
+  skyMat.uniforms.uCover.value = lerp(0.5, 0.6, U.uSnow.value);
+  const night = U.uNight.value, au = skyMat.uniforms.uAurora;
+  au.value = damp(au.value, NOEL.on ? (NOEL.ended ? 1 : 0.3 * night) : 0, 0.6, dt);
+  updateWinter(dt);
+  if (!NOEL.on) return;
+  const t = U.uTime.value, S = NOEL, fly = F.mode === 'flying';
+  // dörtnal
+  S.ph += dt * (fly ? 5 + F.amp * 7 + clamp(F.speed / 40, 0, 1) * 3 : 0);
+  S.deer.forEach((d, i) => {
+    const ph = S.ph + i * 0.9, a = fly ? 0.45 + F.amp * 0.4 : 0;
+    d.position.y = -0.1 + Math.sin(ph) * 0.11 * a * 1.6 + Math.sin(t * 1.6 + i) * 0.03; d.rotation.x = -Math.cos(ph) * 0.08 * a; d.rotation.y = clamp(-F.yawRate * 0.25, -0.2, 0.2);
+    for (const L of d.userData.legs) { const s = Math.sin(ph + L.off); L.hip.rotation.x = -s * a - F.dive * 0.4 + (fly ? (L.front ? -0.35 : 0.25) : (i && L.off === 0 ? -0.5 * Math.max(0, Math.sin(t * 2.2)) : 0)); L.knee.rotation.x = fly ? 0.45 + Math.max(0, Math.cos(ph + L.off)) * 1.1 * a : 0; }
+  });
+  S.toss = Math.max(0, S.toss - dt * 2.2);
+  S.arm.rotation.set(S.toss > 0 ? -2.6 + S.toss * 3.4 : fly ? -0.5 : 0.1, 0, S.toss > 0 ? 0.6 : fly ? 0.25 : 2.5 + Math.sin(t * 5) * 0.3);
+  S.santa.rotation.set(-F.amp * 0.05 + Math.sin(S.ph) * 0.02, F.look * 0.3, -F.roll * 0.12); S.santa.position.y = 1.42 + Math.sin(S.ph + 1) * 0.02;
+  // yıldız tozu izi ve sürücü feneri
+  if (fly) { S.trail += dt * (30 + F.amp * 60); while (S.trail > 1) { S.trail--; const s = rand() < 0.5 ? -1 : 1; _n.w.set(s * 1.75, -0.3, -9 + rand() * 6).applyQuaternion(F.q).add(F.pos); const c = pick(ICE.on ? [[0.6, 1.5, 3], [1.2, 2.2, 3], [2, 2.4, 2.8]] : [[2.6, 1.7, 0.5], [2.4, 2.2, 1.8], [1.0, 1.7, 2.6]]); FX.spark.spawn(_n.w.x, _n.w.y, _n.w.z, F.vel.x * 0.25 + rr(-1.5, 1.5), F.vel.y * 0.25 + rr(-1.5, 1), F.vel.z * 0.25 + rr(-1.5, 1.5), rr(0.7, 1.9), 0.5, 0.06, c[0], c[1], c[2], 1, 0.6, 1.2); } }
+  S.root.localToWorld(_n.w.set(2.5, 11, -17)); fireLight.position.copy(_n.w); fireLight.intensity = 780 * (0.1 + Math.max(night, U.uDusk.value * 0.8));
+  // soğukta geyiklerin nefesi
+  S.breath += dt; if (S.breath > 1.05) { S.breath = 0; for (const d of S.deer) { d.localToWorld(_n.w.set(0, 2.28, 1.6)); for (let k = 0; k < 4; k++) FX.smoke.spawn(_n.w.x, _n.w.y, _n.w.z, F.vel.x * 0.85 + F.fwd.x * 3 + rr(-.5, .5), F.vel.y * 0.85 + rr(-.6, .4), F.vel.z * 0.85 + F.fwd.z * 3 + rr(-.5, .5), rr(0.6, 1.1), 0.35, 2.0, 0.55, 0.58, 0.62, 0.22, 1.2, -0.4); } }
+  // hediyeler
+  const act = playing ? activeT() : [];
+  S.cd = Math.max(0, S.cd - dt);
+  if (fly && playing && !paused && S.cd <= 0 && (mouseL || KEYS.KeyF || TOUCH.fire)) dropGift();
+  for (const T of S.targets) {
+    if (T.ferry !== undefined) { const s = SHIPS[T.ferry]; T.g.position.set(s.pos.x, T.y, s.pos.z); T.g.rotation.y = s.head; }
+    if (T.done) { T.grow = Math.min(1, T.grow + dt * 0.7); const k = T.grow, e = 1 + 2.2 * Math.pow(k - 1, 3) + 1.2 * Math.pow(k - 1, 2); T.tree.scale.setScalar(Math.max(0.01, e) * (T.ferry !== undefined ? 0.42 : 1)); T.tree.rotation.y = t * 0.15; }
+  }
+  for (const G of S.gifts) if (G.on) {
+    G.t += dt; giftStep(G.m.position, G.v, dt, act); G.m.rotation.set(Math.sin(G.t * 2.6) * 0.22, G.t * 0.7, Math.cos(G.t * 2.1) * 0.22); G.ch.scale.setScalar(Math.max(0.01, smooth(0.15, 0.7, G.t)));
+    const p = G.m.position; if (rand() < dt * 40) FX.spark.spawn(p.x, p.y, p.z, rr(-1, 1), 1, rr(-1, 1), 0.9, 0.5, 0.05, 2.4, 1.6, 0.5, 1, 0.5, 0);
+    const f = giftFloor(p.x, p.z, act); if (p.y - 1.3 <= f || G.t > 25) { p.y = Math.max(p.y, f); landGift(G, act); }
+  }
+  // nişangâh: şimdi bıraksan nereye düşer
+  let near = null, nd = 1e9; for (const T of act) { const d = F.pos.distanceTo(T.g.position); if (d < nd) { nd = d; near = T; } } S.near = near ? [near, nd] : null;
+  S.tilt = damp(S.tilt, fly && near ? smooth(420, 150, Math.hypot(near.g.position.x - F.pos.x, near.g.position.z - F.pos.z)) : 0, 1.8, dt);
+  S.aim.visible = fly && near !== null && nd < 650;
+  if (S.aim.visible) {
+    const p = _n.p.copy(F.pos).addScaledVector(F.fwd, -6), v = _n.v.copy(F.vel); v.y -= 3; let f = 0;
+    for (let i = 0; i < 90; i++) { giftStep(p, v, 0.1, act); f = giftFloor(p.x, p.z, act); if (p.y - 1.3 <= f) break; }
+    const ok = Math.hypot(p.x - near.g.position.x, p.z - near.g.position.z) < near.r;
+    S.aim.position.set(p.x, f + 1.5, p.z); S.aim.scale.setScalar(ok ? 1.35 + 0.15 * Math.sin(t * 9) : 1); S.aim.material.color.setRGB(ok ? 0.3 : 2.2, ok ? 3 : 1.3, ok ? 0.6 : 0.5);
+  }
+  if (near && !near.told && nd < 900) { near.told = true; toast(`${near.who} ${near.wish} diledi`); }
+  // görev bitmeden yeni yıla girilmez
+  if (playing && !S.ended && S.count <= 0 && todTarget === null && (TOD.hour > 23.3 || TOD.hour < 1)) TOD.hour = 23.3;
+  // gece yarısı geri sayımı
+  if (S.count > 0) {
+    const a = Math.ceil(S.count); S.count -= dt; const b = Math.ceil(S.count);
+    TOD.hour = lerp(S.h0, 23.995, clamp(1 - S.count / 11.5, 0, 1)); atmoTimer = 99;   // saat kaçta bitirirsen bitir, sayım tam gece yarısında dolar
+    if (b !== a && b <= 10 && b > 0) { bigText(String(b), b === 10 ? 'Yeni yıla geri sayım' : '', 1.3, true); AU.tone('sine', 880, 875, 0.35, 0.2); }
+    if (S.count <= 0) newYear();
+  }
+  if (S.escort > 0) {   // sürpriz: ejderha kızağa eşlik eder
+    S.escort = Math.min(1, S.escort + dt * 0.12); S.esPh = (S.esPh + dt * 1.02) % 1; const k = 1 - Math.pow(1 - S.escort, 3);
+    animateDragon(D, { flapPhase: S.esPh, flapAmp: 0.85, roll: F.roll, yawRate: F.yawRate, pitch: F.pitch, pitchRate: F.pitchRate, speedN: 0.7, dive: 0, flare: 0, perch: 0, fire: 0, look: 0.5 }, dt);
+    _n.w.set(-lerp(150, 25, k), lerp(70, 5, k) + Math.sin(t * 0.9) * 2, lerp(-90, 9, k)).applyQuaternion(_n.q.setFromAxisAngle(_w.Y, F.yaw)); D.root.position.copy(F.pos).add(_n.w); D.root.quaternion.copy(F.q); D.root.updateMatrixWorld(true);
+  }
+}
+function newYear() {
+  const d = new Date(), y = d.getMonth() > 5 ? d.getFullYear() + 1 : d.getFullYear();
+  NOEL.ended = true; finaleT = 0.001; BRIDGE_U.uMode.value = 1; setMahya('MUTLU YILLAR ' + y); bigText('Mutlu yıllar!', `İstanbul ${y}'${['a', 'e', 'ye', 'e', 'e', 'e', 'ya', 'ye', 'e', 'a'][y % 10]} giriyor`, 7);
+  AU.carol = null; AU.next = 'auld'; AU.roar(); AU.hoho(); HAT.g.visible = true; D.root.visible = true; NOEL.escort = 0.001; toast('Ejder de kutlamaya geldi');
+  setTimeout(() => {
+    if (!NOEL.on || !NOEL.ended) return; finaleOpen = true; if (document.pointerLockElement) document.exitPointerLock();
+    $('finale').querySelector('h2').textContent = 'Bütün hediyeler yerinde';
+    let rec = 0; try { rec = +localStorage.getItem('ejder-noel') || 0; if (NOEL.stars > rec) localStorage.setItem('ejder-noel', NOEL.stars); } catch (e) { }
+    $('fintxt').textContent = `12 hediye, ${NOEL.stars} / 36 yıldız${NOEL.stars > rec ? ', yeni rekor' : `, rekorun ${rec}`}. ${NOEL.stars >= 32 ? 'Geyikler bile şaşırdı.' : NOEL.stars >= 24 ? 'Baca nişancısı sayılırsın.' : 'Birkaç hediye çatıdan sekti ama herkes mutlu.'} Kuzey ışıkları bu gece Boğaz'ın üstünde.`;
+    $('finale').style.display = 'grid';
+  }, 14000);
+}
+
+/* ============================================================
    SÜRPRİZLER: köprü altı geçişi (ağır çekim) ve Levent'te
    altın halkalı Gökdelen Slalomu
    ============================================================ */
@@ -2879,7 +3396,7 @@ function checkBridgeStunt() {
       BRIDGE_U.uMode.value = 1; setTimeout(() => { if (!finaleOpen) BRIDGE_U.uMode.value = 0; }, 6000);
       b.count = (b.count || 0) + 1;
       toast(b.count > 1 ? `${b.name} altından yine geçtin! Kanat ve ateş doldu` : `${b.name} altından geçtin! Köprü senin için yanıyor`);
-      AU.roar();
+      if (NOEL.on) AU.hoho(); else AU.roar();
     }
   }
   prevZ = p.z;
@@ -2956,6 +3473,29 @@ function updateRace(dt) {
   if (show) RACE.el.textContent = RACE.on ? `Halka ${RACE.next} / ${RACE.rings.length} · ${(t - RACE.t0).toFixed(1)} sn` : `Gökdelen Slalomu: ilk halkadan geç${RACE.best ? ` · rekor ${RACE.best.toFixed(1)} sn` : ''}`;
 }
 
+// Kamu malı yılbaşı ezgileri. Küçük harf alt oktav, büyük harf orta, ' üst oktav; sayı vuruş. c: akorlar, per: akor başına vuruş
+const CAROLS = {
+  jingle: { tempo: 0.285, per: 4, pick: 0,   // J. Pierpont, 1857
+    m: "g1 E1 D1 C1 g3 g.5 g.5 g1 E1 D1 C1 a4 a1 F1 E1 D1 b4 G1 G1 F1 D1 E4 g1 E1 D1 C1 g4 g1 E1 D1 C1 a3 a1 a1 F1 E1 D1 G1 G1 G1 G1 A1 G1 F1 D1 C2 G2 E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 E1 D1 D1 E1 D2 G2 E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 G1 G1 F1 D1 C4",
+    c: 'C C C F F G G C C C C F F G G C C C C C F C D G C C C C F C G C' },
+  deck: { tempo: 0.33, per: 2, pick: 0,   // geleneksel Galler ezgisi, "Nos Galan"
+    m: "G1.5 F.5 E1 D1 C1 D1 E1 C1 D.5 E.5 F.5 D.5 E1.5 D.5 C1 b1 C2 G1.5 F.5 E1 D1 C1 D1 E1 C1 D.5 E.5 F.5 D.5 E1.5 D.5 C1 b1 C2 D1.5 E.5 F1 D1 E1.5 F.5 G1 D1 E.5 F#.5 G1 A.5 B.5 C'1 B1 A1 G2 G1.5 F.5 E1 D1 C1 D1 E1 C1 A.5 A.5 A.5 A.5 G1.5 F.5 E1 D1 C2",
+    c: 'C C C C G C G C C C C C G C G C G G C G C D G G C C C C F C G C' },
+  tannen: { tempo: 0.46, per: 3, pick: 1,   // geleneksel Alman ezgisi
+    m: "g1 C.75 C.25 C1 D1 E.75 E.25 E1.5 E.5 D.5 E.5 F1 b1 D1 C1 g1 C.75 C.25 C1 D1 E.75 E.25 E1.5 E.5 D.5 E.5 F1 b1 D1 C1.5 G.5 G.75 E.25 A1.5 G.5 G.75 F.25 F1.5 F.5 F.75 D.25 G1.5 F.5 F.75 E.25 E1 g1 C.75 C.25 C1 D1 E.75 E.25 E1.5 E.5 D.5 E.5 F1 b1 D1 C2",
+    c: 'C C G C C C G C C G G C C C G C' },
+  silent: { tempo: 0.62, per: 3, pick: 0, ney: true,   // F. X. Gruber, 1818; İstanbul usulü: ezgi neyde
+    m: "G1.5 A.5 G1 E3 G1.5 A.5 G1 E3 D'2 D'1 B3 C'2 C'1 G3 A2 A1 C'1.5 B.5 A1 G1.5 A.5 G1 E3 A2 A1 C'1.5 B.5 A1 G1.5 A.5 G1 E3 D'2 D'1 F'1.5 D'.5 B1 C'3 E'3 C'1.5 G.5 E1 G1.5 F.5 D1 C3 R3",
+    c: 'C C C C G G C C F F C C F F C C G G C C C G C C' },
+  auld: { tempo: 0.44, per: 4, pick: 1,   // geleneksel İskoç yeni yıl ezgisi
+    m: "g1 C1.5 C.5 C1 E1 D1.5 C.5 D1 E1 C1.5 C.5 E1 G1 A3 A1 G1.5 E.5 E1 C1 D1.5 C.5 D1 E1 C1.5 a.5 a1 g1 C3 A1 G1.5 E.5 E1 C1 D1.5 C.5 D1 A1 G1.5 E.5 E1 G1 A3 A1 G1.5 E.5 E1 C1 D1.5 C.5 D1 E1 C1.5 a.5 a1 g1 C4",
+    c: 'C G C F C G F C C G C F C G F C' }
+};
+function parseCarol(S) {
+  const K = { c: 0, d: 2, e: 4, f: 5, g: 7, a: 9, b: 11 };
+  S.notes = S.m.match(/[a-gA-GR]#?'?[\d.]+/g).map(x => { const [, L, sh, up, b] = /^([a-gA-GR])(#?)('?)([\d.]+)$/.exec(x); return [L === 'R' ? null : 60 + K[L.toLowerCase()] + (sh ? 1 : 0) + (up ? 12 : 0) - (L === L.toLowerCase() ? 12 : 0), +b]; });
+  S.ch = S.c.split(' ').map(x => ({ r: K[x.toLowerCase()], min: x === x.toLowerCase() }));
+}
 const AU = {
   ctx: null, on: false, music: true,
   init() {
@@ -2991,6 +3531,48 @@ const AU = {
     const g = c.createGain(); this.env(g, t, a, vol, dur); o.connect(g); g.connect(dest || this.master); o.start(t); o.stop(t + dur + a + 0.1);
   },
   flap(s, spd) { this.burst('lowpass', 420, 90, 0.8, 0.45, 0.55 * s + 0.08, 0.05); this.burst('bandpass', 900, 500, 1.4, 0.12, 0.12 * s, 0.01); this.tone('sine', 70, 42, 0.35, 0.25 * s, 0.03); },
+  jingle(s) { for (let i = 0; i < 4; i++) setTimeout(() => { this.burst('bandpass', 7200, 6800, 9, 0.09, 0.32 * s, 0.003); this.tone('sine', 4180 + i * 90, 4150, 0.12, 0.018 * s, 0.003); }, i * 120); },
+  toss() { this.burst('bandpass', 500, 1600, 1.5, 0.22, 0.3, 0.02); },
+  hoho() {
+    if (!this.on) return; const c = this.ctx;
+    [0, 0.34, 0.68].forEach((o, i) => { const t = c.currentTime + o, f = 128 - i * 10, os = c.createOscillator(); os.type = 'sawtooth'; os.frequency.setValueAtTime(f * 1.12, t); os.frequency.exponentialRampToValueAtTime(f * 0.86, t + 0.26);
+      const g = c.createGain(); this.env(g, t, 0.04, 0.5, 0.24); for (const [ff, q, v] of [[430, 6, 1], [820, 8, 0.6], [2500, 8, 0.12]]) { const b = c.createBiquadFilter(), gg = c.createGain(); b.type = 'bandpass'; b.frequency.value = ff; b.Q.value = q; gg.gain.value = v; os.connect(b); b.connect(gg); gg.connect(g); }
+      g.connect(this.master); os.start(t); os.stop(t + 0.36); });
+  },
+  // --- Yılbaşı müziği: melodi (müzik kutusu ya da ney), bas, akor yatağı ve kızak çanları
+  LIST: ['jingle', 'deck', 'tannen', 'jingle', 'silent'], li: 0, carol: null, next: null,
+  hz: n => 440 * Math.pow(2, (n - 69) / 12),
+  voice(type, f, t, dur, vol, a = 0.005) {
+    const c = this.ctx, o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.value = f; this.env(g, t, a, vol, dur);
+    o.connect(g); g.connect(this.musicBus); o.start(t); o.stop(t + a + dur + 0.05);
+  },
+  shake(t, v) {
+    const c = this.ctx, s = c.createBufferSource(), b = c.createBiquadFilter(), g = c.createGain(); s.buffer = this.noise; b.type = 'bandpass'; b.frequency.value = 8200; b.Q.value = 2.2;
+    this.env(g, t, 0.004, v, 0.075); s.connect(b); b.connect(g); g.connect(this.musicBus); s.start(t, Math.random()); s.stop(t + 0.12);
+  },
+  lead(S, n, t, d) {
+    if (S.ney) { this.ney(this.hz(n), d, t); return; }
+    const f = this.hz(n + 12);
+    for (const [m, v, x] of [[1, 0.62, 0.45 + d * 1.2], [2, 0.16, 0.6], [3.01, 0.1, 0.35], [5.2, 0.05, 0.15]]) this.voice('sine', f * m, t, x, v);
+    this.voice('triangle', f / 2, t, d, 0.13, 0.02);
+  },
+  beat(S, i, t) {
+    const k = i % S.per, C = S.ch[i / S.per | 0], q = S.tempo, tones = [0, C.min ? 3 : 4, 7], root = (C.r > 6 ? 36 : 48) + C.r, mid = x => this.hz(60 + (C.r + x) % 12);
+    if (k === 0) { this.voice('triangle', this.hz(root), t, q * 1.6, 0.5, 0.01); for (const x of tones) this.voice('triangle', mid(x), t, q * S.per * 0.9, 0.08, q * 0.5); }
+    else if (S.per === 4 && k === 2) this.voice('triangle', this.hz(root > 45 ? root - 5 : root + 7), t, q * 1.3, 0.36, 0.01);
+    else if (!S.ney) for (const x of tones) this.voice('sine', mid(x), t, 0.2, 0.17, 0.004);
+    if (S.ney) this.voice('sine', this.hz(72 + C.r % 12 + tones[k % 3]), t, 1.1, 0.16);
+    else { this.shake(t, k ? 0.3 : 0.46); this.shake(t + q / 2, 0.2); }
+  },
+  carolTick(t) {
+    let K = this.carol;
+    if (!K) { const S = CAROLS[this.next || this.LIST[this.li++ % this.LIST.length]]; this.next = null; if (!S.notes) parseCarol(S); K = this.carol = { S, t: t + 0.25, mi: 0, bi: 0, mt: 0, bt: S.pick }; }
+    const S = K.S, at = b => K.t + b * S.tempo, nb = S.ch.length * S.per;
+    const due = Math.min(K.mi < S.notes.length ? at(K.mt) : 1e9, K.bi < nb ? at(K.bt) : 1e9); if (due < t) K.t += t - due + 0.05;   // moladan sonra kaldığı yerden
+    while (K.mi < S.notes.length && at(K.mt) < t + 0.35) { const [n, b] = S.notes[K.mi++]; if (n !== null) this.lead(S, n, at(K.mt), b * S.tempo); K.mt += b; }
+    while (K.bi < nb && at(K.bt) < t + 0.35) { this.beat(S, K.bi, at(K.bt)); K.bi++; K.bt++; }
+    if (K.mi >= S.notes.length && K.bi >= nb && t > at(Math.max(K.mt, K.bt)) + 1.4) this.carol = null;
+  },
   roar() { this.tone('sawtooth', 110, 55, 1.6, 0.18, 0.15); this.burst('lowpass', 700, 150, 1, 1.4, 0.25, 0.1); },
   thud(s) { this.tone('sine', 80, 35, 0.4, 0.5 * s); this.burst('lowpass', 500, 100, 1, 0.3, 0.4 * s); },
   splash(s) { this.burst('lowpass', 3000, 250, 0.7, 1.2, 0.5 * s + 0.15, 0.01); this.burst('bandpass', 1500, 600, 1, 0.6, 0.3 * s); },
@@ -3010,18 +3592,18 @@ const AU = {
     const c = this.ctx; this.droneG = c.createGain(); this.droneG.gain.value = 0.0; this.droneG.connect(this.musicBus);
     for (const f of [73.4, 110, 146.8]) { const o = c.createOscillator(); o.type = 'sine'; o.frequency.value = f; const g = c.createGain(); g.gain.value = f < 80 ? 0.5 : 0.22; o.connect(g); g.connect(this.droneG); o.start(); }
   },
-  ney(f, dur) {
-    const c = this.ctx, t = c.currentTime;
+  ney(f, dur, at) {
+    const c = this.ctx, t = at || c.currentTime, atk = Math.min(0.35, dur * 0.45), rel = at ? 0.5 : 1.2;
     const o = c.createOscillator(); o.type = 'sine'; o.frequency.value = f;
     const o2 = c.createOscillator(); o2.type = 'triangle'; o2.frequency.value = f * 2; const g2 = c.createGain(); g2.gain.value = 0.12;
     const vib = c.createOscillator(); vib.frequency.value = 5.2; const vg = c.createGain(); vg.gain.value = f * 0.006; vib.connect(vg); vg.connect(o.frequency); vg.connect(o2.frequency);
-    const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5, t + 0.35); g.gain.setValueAtTime(0.42, t + dur); g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 1.2);
+    const g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5, t + atk); g.gain.exponentialRampToValueAtTime(0.42, t + dur); g.gain.exponentialRampToValueAtTime(0.0001, t + dur + rel);
     const s = c.createBufferSource(); s.buffer = this.noise; const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = f * 2; bp.Q.value = 3; const ng = c.createGain(); ng.gain.value = 0.25;
     s.connect(bp); bp.connect(ng); ng.connect(g); o.connect(g); o2.connect(g2); g2.connect(g); g.connect(this.musicBus);
     for (const x of [o, o2, vib]) { x.start(t); x.stop(t + dur + 1.4); } s.start(t, Math.random()); s.stop(t + dur + 1.4);
   },
   melodyIdx: 4,
-  toggleMusic() { this.music = !this.music; toast(this.music ? 'Müzik açık' : 'Müzik kapalı'); },
+  toggleMusic(v = !this.music) { this.music = v; $('mus').checked = v; try { localStorage.setItem('ejder-muzik', v ? '1' : '0'); } catch (e) { } if (playing) toast(this.music ? 'Müzik açık' : 'Müzik kapalı'); },
   duck(v) { if (this.master) this.master.gain.setTargetAtTime(v ? 0.25 : 0.9, this.ctx.currentTime, 0.2); },
   update(dt) {
     if (!this.on) return; const c = this.ctx, t = c.currentTime;
@@ -3034,8 +3616,11 @@ const AU = {
     this.rumbleG.gain.setTargetAtTime(F.fire * 0.22, t, 0.08);
     this.skim.g.gain.setTargetAtTime(F.skim * 0.35, t, 0.1);
     this.sea.g.gain.setTargetAtTime(smooth(200, 10, F.pos.y) * 0.08 + 0.01, t, 0.5);
-    this.droneG.gain.setTargetAtTime(this.music ? 0.18 : 0, t, 1.5);
-    if (this.music && t > this.nextNote) {
+    this.droneG.gain.setTargetAtTime(this.music && !NOEL.on ? 0.18 : 0, t, 1.5);
+    this.musicBus.gain.setTargetAtTime(NOEL.on ? 0.34 : 0.16, t, 0.4);
+    if (NOEL.on) {
+      if (this.music) this.carolTick(t);
+    } else if (this.music && t > this.nextNote) {
       const sc = [0, 1, 4, 5, 7, 8, 10, 12, 13, 16];
       this.melodyIdx = clamp(this.melodyIdx + [-2, -1, -1, 1, 1, 2, 0][(Math.random() * 7) | 0], 0, sc.length - 1);
       const dur = [1.2, 1.8, 2.6, 3.4][(Math.random() * 4) | 0];
@@ -3098,7 +3683,7 @@ const FinalShader = {
 };
 let composer, bloom, finalPass;
 function buildComposer() {
-  if (composer) { composer.renderTarget1.dispose(); composer.renderTarget2.dispose(); }
+  if (composer) { bloom.dispose(); finalPass.dispose(); composer.dispose(); }
   const s = renderer.getDrawingBufferSize(new THREE.Vector2());
   const rt = new THREE.WebGLRenderTarget(s.x, s.y, { type: THREE.HalfFloatType, samples: Q.msaa });
   composer = new EffectComposer(renderer, rt);
@@ -3133,9 +3718,10 @@ function applyQuality(i) {
    ============================================================ */
 let finaleT = 0, finaleOpen = false; const ROCKETS = []; let todTarget = null;
 function startFinale() {
+  $('finale').querySelector('h2').textContent = "Boğaz'ın bütün fenerleri yandı";
   finaleT = 0.001; BRIDGE_U.uMode.value = 1; setMahya('AFERİN EJDER');
   if (U.uNight.value < 0.8) todTarget = 21.3;
-  setTimeout(() => {
+  setTimeout(() => { if (NOEL.on || !finaleT) return;
     finaleOpen = true; if (document.pointerLockElement) document.exitPointerLock();
     const m = Math.floor(playTime / 60), s = Math.floor(playTime % 60);
     $('fintxt').textContent = `36 feneri ${m} dakika ${s} saniyede yaktın. Köprüler senin için yanıyor, mahya senin için yazıyor. Gökyüzü bu gece senin.`;
@@ -3188,7 +3774,7 @@ function updateHUD(dt) {
   const stk = $('stk'); stk.style.transform = `translate(${STICK.x * 32}px, ${-STICK.y * 32}px)`;
   if (hintT > 0) { hintT -= dt; if (hintT <= 0) $('hint').style.opacity = 0; }
   // hedef fener işareti
-  const nl = playing ? nearestLantern() : null, mk = $('marker');
+  const nl = !playing ? null : NOEL.on ? (NOEL.near && [NOEL.near[0], NOEL.near[1]]) : nearestLantern(), mk = $('marker');
   if (nl) {
     const [L, d] = nl; _h.v.copy(L.g.position).project(camera);
     const behind = _h.v.z > 1;
@@ -3202,11 +3788,11 @@ function updateHUD(dt) {
   $('spd').textContent = Math.round(F.speed * 3.6);
   $('alt').textContent = Math.max(0, Math.round(F.pos.y - Math.max(groundH(F.pos.x, F.pos.z), 0)));
   const hh = Math.floor(TOD.hour), mm = Math.floor((TOD.hour - hh) * 60);
-  $('clock').textContent = `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')} · İstanbul`;
+  $('clock').textContent = `${NOEL.on && NOEL.stars ? '★ ' + NOEL.stars + ' · ' : ''}${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')} · İstanbul`;
   $('stam').querySelector('u').style.width = (F.stamina * 100) + '%';
   $('stam').querySelector('u').style.background = F.stamina < 0.15 ? 'linear-gradient(90deg,#ff6a4a,#ffb08a)' : '';
-  $('fuel').querySelector('u').style.width = (F.fuel * 100) + '%';
-  if (playing) {
+  $('fuel').querySelector('u').style.width = ((NOEL.on ? 1 - NOEL.cd / 0.55 : F.fuel) * 100) + '%';
+  if (playing && !(NOEL.on && placeT > 0) && !(NOEL.count > 0)) {
     let best = null;
     for (const P of PLACES) { const d = Math.hypot(F.pos.x - P.x, F.pos.z - P.z); if (d < P.r) { best = P; break; } }
     if (best && best !== placeCur && (!placeSeen[best.n] || performance.now() - placeSeen[best.n] > 90000)) {
@@ -3224,12 +3810,14 @@ function updateHUD(dt) {
    ============================================================ */
 let D, last = performance.now();
 const _m = { v: new V3(), s: new V3() };
+let resizeNext = false;   // boyut değişimi tuvali siler: çizimden sonra değil, sonraki karenin başında yapılır
 function frame(now) {
   requestAnimationFrame(frame);
   let dt = Math.min((now - last) / 1000, 0.05); last = now;
   const rawDt = dt;
   if (paused || finaleOpen && false) dt = 0;
   if (paused) return;
+  if (resizeNext) { resizeNext = false; onResize(); }
   if (SLOW.t > 0) { SLOW.t -= rawDt; dt *= lerp(1, 0.28, smooth(0, 0.35, SLOW.t)); }
   U.uTime.value += dt;
   stickInput(dt);
@@ -3238,8 +3826,9 @@ function frame(now) {
   D.root.position.copy(F.pos); D.root.quaternion.copy(F.q);
   animateDragon(D, { flapPhase: F.phase, flapAmp: F.amp, roll: F.roll, yawRate: F.yawRate, pitch: F.pitch, pitchRate: F.pitchRate, speedN: clamp(F.speed / 40, 0, 1), dive: F.dive, flare: F.flare, perch: F.perch, fire: F.fire, look: F.look }, dt);
   D.root.updateMatrixWorld(true);
+  if (NOEL.on) { NOEL.root.position.copy(F.pos); NOEL.root.quaternion.copy(F.q); NOEL.root.updateMatrixWorld(true); }
   updateCamera(dt, D);
-  updateFX(dt, D); updateLanterns(dt); updateGulls(dt); updateShips(dt); updateFinale(dt); updateTraffic(dt); updateRace(dt);
+  updateFX(dt, D); updateLanterns(dt); updateGulls(dt); updateShips(dt); updateFinale(dt); updateTraffic(dt); updateRace(dt); updateNoel(dt);
   // sahne ayrıntıları
   const n = U.uNight.value;
   if (LIGHTHOUSE.beam) LIGHTHOUSE.beam.rotation.y = U.uTime.value * 0.55;
@@ -3273,6 +3862,7 @@ function frame(now) {
   renderReflection();
   renderer.shadowMap.needsUpdate = true;
   composer.render();
+  if (CARD.want) { CARD.want = false; makeCard(); }
   AU.update(dt);
   updateHUD(dt);
   // performans: dinamik çözünürlük
@@ -3281,8 +3871,8 @@ function frame(now) {
     const ms = fpsAcc / fpsN * 1000; $('fps').textContent = `${Math.round(1000 / ms)} fps`;
     if (ms > 24) slowT += fpsT; else slowT = 0;
     if (ms < 14) fastT += fpsT; else fastT = 0;
-    if (slowT > 2 && dynScale > 0.55) { dynScale = Math.max(0.55, dynScale - 0.1); onResize(); slowT = 0; }
-    if (fastT > 5 && dynScale < 1) { dynScale = Math.min(1, dynScale + 0.05); onResize(); fastT = 0; }
+    if (slowT > 2 && dynScale > 0.55) { dynScale = Math.max(0.55, dynScale - 0.1); resizeNext = true; slowT = 0; }
+    if (fastT > 5 && dynScale < 1) { dynScale = Math.min(1, dynScale + 0.05); resizeNext = true; fastT = 0; }
     fpsAcc = fpsN = fpsT = 0;
   }
 }
@@ -3297,12 +3887,25 @@ function startGame() {
   $('hud').classList.add('on');
   $('touch').classList.toggle('on', TOUCH.on); goFullscreen();
   tryLock();
-  hint(TOUCH.on ? 'Havalanmak için Kanat düğmesine bas' : 'Havalanmak için Boşluk tuşuna bas', 9);
-  setTimeout(() => toast('Hedef: Boğaz üzerindeki 36 feneri ateşinle yak'), 1500);
+  hint(TOUCH.on ? `Havalanmak için ${TXT[NOEL.on ? 'noel' : 'ejder'].flap} düğmesine bas` : 'Havalanmak için Boşluk tuşuna bas', 9);
+  setTimeout(() => toast(NOEL.on ? 'Hedef: 12 hediyeyi ışık sütunlarına bırak' : 'Hedef: Boğaz üzerindeki 36 feneri ateşinle yak'), 1500);
 }
 $('go').addEventListener('click', startGame);
 $('qsel').value = String(qIndex);
 $('qsel').addEventListener('change', e => applyQuality(+e.target.value));
+for (const b of document.querySelectorAll('[data-mode]')) b.addEventListener('click', () => { setMode(b.dataset.mode); if (NOEL.on) AU.init(); });
+// kayıtlı kip Noel ise tarayıcının izin verdiği ilk dokunuşta müzik başlar
+for (const ev of ['click', 'keydown']) addEventListener(ev, () => { if (NOEL.on && !AU.ctx) AU.init(); });
+$('postcard').addEventListener('click', takeCard); $('fincard').addEventListener('click', () => { $('finale').style.display = 'none'; finaleOpen = false; takeCard(); });
+if (FRAMED) { $('cardsave').style.display = 'none'; window.claude.use('downloads').then(d => { saver = d; if (d) $('cardsave').style.display = ''; }).catch(() => { }); }
+$('cardsave').addEventListener('click', e => { if (!FRAMED) return; e.preventDefault(); if (!saver) return;
+  saver.save({ filename: 'bogazdan-kart.jpg', data: CARD.bytes }).then(() => { $('cardnote').textContent = 'Kartpostal kaydedildi.'; }, er => { $('cardnote').textContent = er && er.code === 'declined' ? CARD.note : 'Burada kaydedilemedi. Resme basılı tut ya da sağ tıkla, oradan kaydet.'; }); });
+$('cardclose').addEventListener('click', () => { $('card').style.display = 'none'; setPause(false); tryLock(); });
+$('cardshare').addEventListener('click', () => CARD.cv.toBlob(b => { const f = new File([b], 'bogazdan-kart.jpg', { type: 'image/jpeg' }); if (navigator.canShare({ files: [f] })) navigator.share({ files: [f], title: "Boğaz'dan" }).catch(() => { }); }, 'image/jpeg', 0.92));
+$('snow').addEventListener('change', e => setSnow(e.target.checked));
+$('mus').addEventListener('change', e => AU.toggleMusic(e.target.checked));
+try { if (localStorage.getItem('ejder-muzik') === '0') { AU.music = false; $('mus').checked = false; } } catch (e) { }
+$('swap').addEventListener('click', () => { setMode(NOEL.on ? 'ejder' : 'noel'); setPause(false); goFullscreen(); tryLock(); });
 $('resume').addEventListener('click', () => { setPause(false); goFullscreen(); tryLock(); });
 $('pause').addEventListener('click', e => { if (e.target.id === 'pause') { setPause(false); tryLock(); } });
 $('finok').addEventListener('click', () => { $('finale').style.display = 'none'; finaleOpen = false; tryLock(); });
@@ -3317,7 +3920,8 @@ async function boot() {
     ['Camiler, kuleler ve köprüler…', () => { initMats(); buildLandmarks(); buildLighthouseBeam(); }],
     ['Şehir kuruluyor…', () => { buildCity(); buildTraffic(); finishCypresses(); finishLights(); finishBridgeLights(); }],
     ['Ejderha uyanıyor…', () => { D = createDragon(); scene.add(D.root); }],
-    ['Fenerler asılıyor…', () => { initFX(); buildLanterns(); buildGulls(); buildShips(); buildRace(); }]];
+    ['Fenerler asılıyor…', () => { initFX(); buildLanterns(); buildGulls(); buildShips(); buildRace(); }],
+    ['Geyikler koşuluyor…', () => buildNoel()]];
   for (let i = 0; i < steps.length; i++) {
     $('lmsg').textContent = steps[i][0]; $('lbar').firstElementChild.style.width = (i / steps.length * 100) + '%';
     await new Promise(r => setTimeout(r, 40));
@@ -3327,6 +3931,8 @@ async function boot() {
   sunLight.shadow.mapSize.set(Q.shadow, Q.shadow);
   renderer.shadowMap.autoUpdate = false;
   setPerch();
+  { let m = 'ejder', k = null; try { m = localStorage.getItem('ejder-kip') || m; k = localStorage.getItem('ejder-kar'); } catch (e) { }
+    const mo = new Date().getMonth(); setSnow(k === null ? mo === 11 || mo < 2 : k === '1', false); setMode(m === 'noel' ? m : 'ejder', false); }
   F.q.setFromEuler(new THREE.Euler(-F.pitch, F.yaw, 0, 'YXZ'));
   CAM.pos.set(F.pos.x + 60, F.pos.y + 20, F.pos.z + 40); CAM.look.copy(F.pos);
   buildComposer(); onResize();
@@ -3338,7 +3944,7 @@ async function boot() {
   setTimeout(() => { $('load').style.opacity = 0; $('start').style.opacity = 1; setTimeout(() => $('load').style.display = 'none', 1300); }, 400);
 }
 if (TOUCH.on) setTouch(true);
-window.__E = { TOUCH, STICK, TILES, F, CAM, TOD, get D() { return D; }, camera, U, KEYS, setTime: h => { TOD.hour = h; atmoTimer = 99; envTimer = 99; }, startGame, launch, RACE, SLOW, BRIDGES, scene, renderer };
+window.__E = { NOEL, SNOW, WINTER, ICE, AU, CAROLS, parseCarol, nextChapter, takeCard, landDist, groundH, set dyn(v) { dynScale = v; onResize(); }, setMode, setSnow, setPause, SHIPS, get place() { return $('place').textContent; }, TOUCH, STICK, TILES, F, CAM, TOD, get D() { return D; }, camera, U, KEYS, setTime: h => { TOD.hour = h; atmoTimer = 99; envTimer = 99; }, startGame, launch, RACE, SLOW, BRIDGES, scene, renderer };
 boot().catch(fatal);
 </script>
 </body>
