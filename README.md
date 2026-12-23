@@ -2,17 +2,11 @@
 
 Tarayıcıda çalışan 3B bir ejderha uçuş oyunu. Galata Kulesi'nin tepesinden havalanıyor, İstanbul Boğazı'nın üstünde kanat çırparak uçuyor ve ateş nefesinle 36 kâğıt feneri yakıyorsun. Gün batımından geceye geçerken şehir de seninle birlikte ışıklanıyor.
 
-Tek bir HTML dosyası. three.js dışında hiçbir dış dosya yok: gökyüzü, bulutlar, su, şehir, ejderha ve sesler kodla üretiliyor.
+Tek bir HTML dosyası, hiçbir dış dosya yok; three.js ve yazı tipleri de içine gömülü. Gökyüzü, bulutlar, su, şehir, ejderha ve sesler kodla üretiliyor.
 
 ## Nasıl oynanır
 
-`index.html` dosyasını tarayıcıda açman yeterli. three.js internetten (jsDelivr) yüklendiği için bağlantı gerekir. Bazı tarayıcılar dosyayı doğrudan açınca modülleri engelleyebilir; o durumda klasörde küçük bir sunucu çalıştır:
-
-```
-python -m http.server
-```
-
-sonra `http://localhost:8000` adresini aç.
+`index.html` dosyasını bilgisayarda ya da telefonda tarayıcıyla açman yeterli. İnternet bağlantısı ve sunucu gerekmez.
 
 ## Kontroller
 
@@ -27,6 +21,20 @@ sonra `http://localhost:8000` adresini aç.
 | C · T · M | Kamera · zaman · müzik |
 | Esc | Duraklat |
 
+### Telefon ve tablet
+
+Dokunmatik ekranda kontroller kendiliğinden gelir. Telefonu yan çevirmen önerilir.
+
+| Dokunuş | İş |
+|---|---|
+| Ekranın sol altı (sürükle) | Yön, yükseliş ve alçalış |
+| Kanat (basılı tut) | Havalan, kanat çırp |
+| Ateş | Ateş püskür |
+| Dalış / Fren | Hızla alçal / yavaşla |
+| Üstteki simgeler | Kamera · zaman · müzik · duraklat |
+
+Hız düşünce ejderha kendisi kanat çırpar, böylece tek başparmakla ateş ederken de uçabilirsin. Telefonda kalite "Orta" başlar.
+
 ## Neler var
 
 - Rayleigh/Mie saçılımlı gerçek zamanlı gökyüzü ve hacimsel bulutlar
@@ -39,4 +47,13 @@ sonra `http://localhost:8000` adresini aç.
 
 Ekran kartın zorlanırsa başlangıç ekranındaki kalite seçicisini düşür.
 
-three.js (MIT lisansı) ile yapıldı.
+## Geliştirme
+
+Düzenlenecek kaynak `src/index.src.html`. `index.html` ondan üretilir, elle değiştirme:
+
+```
+npm install
+npm run build
+```
+
+three.js (MIT lisansı) ile yapıldı. Yazı tipleri Cormorant Garamond ve Manrope (SIL Open Font License 1.1).
