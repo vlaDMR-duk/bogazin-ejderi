@@ -74,3 +74,15 @@ npm run build
 ```
 
 three.js (MIT lisansı) ile yapıldı. Yazı tipleri Cormorant Garamond ve Manrope (SIL Open Font License 1.1).
+
+## Grafik
+
+Hepsi kodla üretilir, dışarıdan doku ya da model yüklenmez.
+
+- **Yüzeyler:** gürültüden üretilen normal haritaları ve PBR malzemeler (taş, sıva, kiremit, asfalt, kaya, cam cephe)
+- **Işık:** bütün şehri kapsayan yumuşak gölgeler, bulut gölgeleri, ortam gölgelemesi (AO), gölge haritasında yürüyen hacimsel ışık huzmeleri
+- **Gökyüzü:** Rayleigh, Mie ve ozon saçılımı, zaman içinde biriken hacimsel bulutlar, tül bulutlar, Samanyolu, iki katmanlı yükseklik sisi
+- **Doğa:** örneklenmiş (instanced) çim ve çiçekler, yaprakta ve kanat zarında ışık geçirgenliği
+- **Son işlem:** yumuşak eşikli bloom, ACES film tonu ve renk ayarı
+
+Kalite dört kademelidir; oyun uzun süre yavaş kalırsa kendiliğinden bir kademe düşer.
